@@ -223,7 +223,7 @@ PARAMS = [
     P("bagger_diesel_leerlauf_lh", "bagger", "Diesel-Referenzbagger: Leerlauf", 3, "l/h", mn=0, mx=8, step=0.5),
 
     # ---------------- Transport ----------------
-    P("lkw_flotte", "lkw", "LKW-Flotte", [{"typ": "kipper4_diesel", "anzahl": 11}], "", typ="fleet_lkw", primary=True,
+    P("lkw_flotte", "lkw", "LKW-Flotte", [{"typ": "esattel", "anzahl": 8}], "", typ="fleet_lkw", primary=True,
       help="LKW-Typen einzeln wählen; Spezifikationen pro Zeile anpassbar."),
     P("lkw_auto", "lkw", "Anzahl automatisch (optimal)", True, "", typ="bool", primary=True,
       help="Ein: die Flottengrösse wird passend zum Bauprogramm berechnet, das Mischverhältnis der Typen bleibt. Aus: die eingegebenen Anzahlen gelten."),
@@ -258,7 +258,7 @@ PARAMS = [
     # ---------------- Energie ----------------
     P("netzmodus", "energie", "Versorgungsart", "netz", "", typ="select", primary=True,
       options=[{"value": "netz", "label": "Netzanschluss"}, {"value": "offgrid", "label": "Off-Grid (Insel)"}]),
-    P("anschluss_a", "energie", "Netzanschluss (Absicherung)", 250, "A", typ="select", primary=True,
+    P("anschluss_a", "energie", "Netzanschluss (Absicherung)", 125, "A", typ="select", primary=True,
       options=[{"value": a, "label": f"{a} A  (≈ {round(3**0.5*400*a/1000)} kVA)"} for a in ANSCHLUSS_STUFEN],
       help="Typische Bauanschlüsse: CEE 63/125 A, Verteiler 160/250/400 A. 3×400 V."),
     P("lademanagement", "energie", "Lastmanagement / Smart Charging", True, "", typ="bool", primary=True,
@@ -540,25 +540,26 @@ def defaults():
     return {p["key"]: copy.deepcopy(p["default"]) for p in PARAMS}
 
 
-# Vordefinierte Szenarien (nur Abweichungen vom Default)
+# Vordefinierte Szenarien (nur Abweichungen vom Default; Standard = voll-elektrisch)
+DIESEL_LKW = [{"typ": "kipper4_diesel", "anzahl": 11}]
 PRESET_SCENARIOS = {
     "diesel_ref": {"short": "Diesel-Ref.", "name": "Referenz Diesel", "desc": "2 Diesel-Bagger, Diesel-LKW, kleiner Bauanschluss",
-                   "p": {"bagger_flotte": [{"typ": "liebherr_r924", "anzahl": 2}], "anschluss_a": 63}},
-    "e_netz": {"short": "E · Netz LM", "name": "E-Bagger + Netz (Smart Charging)", "desc": "2 E-Bagger, Laden am Netz mit Lastmanagement",
-               "p": {}},
+                   "p": {"bagger_flotte": [{"typ": "liebherr_r924", "anzahl": 2}], "lkw_flotte": DIESEL_LKW, "anschluss_a": 63}},
+    "e_netz": {"short": "E · Netz LM", "name": "E-Bagger + Netz (Smart Charging)", "desc": "2 E-Bagger, Laden am Netz mit Lastmanagement, Diesel-LKW",
+               "p": {"lkw_flotte": DIESEL_LKW, "anschluss_a": 250}},
     "e_ohne_lm": {"short": "E · ohne LM", "name": "E-Bagger ohne Lastmanagement", "desc": "Ungesteuertes Laden, Anschluss 400 A",
-                  "p": {"lademanagement": False, "anschluss_a": 400}},
+                  "p": {"lkw_flotte": DIESEL_LKW, "lademanagement": False, "anschluss_a": 400}},
     "e_pv_bess": {"short": "E · PV + Speicher", "name": "E-Bagger + PV + Speicher (Peak Shaving)", "desc": "Kleiner Anschluss 125 A mit 60 kWp PV und 300 kWh Speicher",
-                  "p": {"anschluss_a": 125, "pv_kwp": 60, "bess_kwh": 300, "bess_kw": 150}},
+                  "p": {"lkw_flotte": DIESEL_LKW, "anschluss_a": 125, "pv_kwp": 60, "bess_kwh": 300, "bess_kw": 150}},
     "e_klein": {"short": "E 282 kWh · Speicher", "name": "E-Bagger 282 kWh + Speicher", "desc": "Kleinere Bagger-Batterie (Liebherr R 920 G8-E HC) mit Zwischenladen und 200 kWh Speicher",
-                "p": {"bagger_flotte": [{"typ": "liebherr_r920e_hc", "anzahl": 2}],
+                "p": {"bagger_flotte": [{"typ": "liebherr_r920e_hc", "anzahl": 2}], "lkw_flotte": DIESEL_LKW,
                       "anschluss_a": 125, "bess_kwh": 200, "bess_kw": 100}},
-    "voll_e": {"short": "Voll-E", "name": "Voll-elektrisch inkl. E-LKW", "desc": "E-Bagger + 100 % E-LKW (Laden im Depot), Anschluss 125 A",
-               "p": {"lkw_flotte": [{"typ": "earocs400", "anzahl": 11}], "anschluss_a": 125}},
+    "voll_e": {"short": "Voll-E", "name": "Voll-elektrisch inkl. E-LKW", "desc": "Standard: E-Bagger + E-Sattelkipper 40 t (Laden im Depot), Anschluss 125 A",
+               "p": {}},
     "voll_e_zwl": {"short": "Voll-E · Zwischenladen", "name": "Voll-elektrisch, E-LKW 270 kWh + Zwischenladen", "desc": "E-LKW mit kleiner Batterie laden tagsüber auf der Baustelle (2 × 150 kW), Speicher 300 kWh",
                    "p": {"lkw_flotte": [{"typ": "ekipper_270", "anzahl": 11}], "elkw_ladeort": "baustelle", "elkw_ladepunkte": 2,
                          "anschluss_a": 250, "bess_kwh": 300, "bess_kw": 150}},
     "offgrid": {"short": "Off-Grid", "name": "Off-Grid (PV + Speicher + HVO-Aggregat)", "desc": "Kein Netzanschluss: 100 kWp PV, 800 kWh Speicher, 150 kVA HVO-Aggregat",
-                "p": {"netzmodus": "offgrid", "pv_kwp": 100, "bess_kwh": 800, "bess_kw": 300, "genset_kva": 150,
+                "p": {"lkw_flotte": DIESEL_LKW, "netzmodus": "offgrid", "pv_kwp": 100, "bess_kwh": 800, "bess_kw": 300, "genset_kva": 150,
                       "genset_kraftstoff": "hvo"}},
 }
