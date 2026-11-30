@@ -299,7 +299,7 @@ PARAMS = [
     P("regen_produktivitaet", "wetter", "Produktivität an Regentagen", 0.80, "–", mn=0.3, mx=1.0, step=0.05),
     P("winter_mehrverbrauch", "wetter", "Mehrverbrauch bei Kälte", 0.12, "–", mn=0, mx=0.4, step=0.01,
       help="Batterie-/Kabinenheizung im Winter; Übergangszeit halber Wert."),
-    P("mc_laeufe", "wetter", "Monte-Carlo-Läufe (Robustheit)", 30, "Stk", mn=5, mx=200, step=5),
+    P("mc_laeufe", "wetter", "Monte-Carlo-Läufe (Robustheit)", 20, "Stk", mn=5, mx=200, step=5),
     P("seed", "wetter", "Zufalls-Seed", 42, "", mn=0, mx=9999, step=1),
 
     # ---------------- Kosten ----------------

@@ -49,7 +49,7 @@ EVID = [
     ("−97 % CO₂", "Voll-elektrisch inkl. E-LKW: 2.0 t statt 75.5 t CO₂e – bei nur +5.5 % Kosten (CHF 599k statt 567k)."),
     ("421 CHF/t", "CO₂-Vermeidungskosten voll-elektrisch. Nur E-Bagger: 2'782 CHF/t – der Hebel liegt beim Abtransport."),
     ("CHF 46k", "LSVA für 11 Diesel-Kipper über 6 Wochen. E-LKW sind bis 2030 befreit."),
-    ("100 %", "der 30 Wetter- und Lastszenarien ohne Stillstand oder Überlast – die Auslegung wird auf Robustheit geprüft."),
+    ("100 %", "der 20 Wetter- und Lastszenarien ohne Stillstand oder Überlast – die Auslegung wird auf Robustheit geprüft."),
 ]
 
 FACTS = [
