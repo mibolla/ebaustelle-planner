@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodik und Datenbasis</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f8;--surface:#fff;--s2:#f8fafb;--line:#e3e8ee;--text:#0f1b2a;--muted:#5d6b7c;--accent:#0e7c66;--accent-soft:#e3f4ef;--blue:#3b82f6;--violet:#8b5cf6;--amber:#f59e0b;--green:#10b981;--red:#ef4444;--slate:#475569;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1218;--surface:#151c24;--s2:#1a232d;--line:#26313d;--text:#e6edf3;--muted:#93a1b0;--accent:#2bb894;--accent-soft:#123a31;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1218;--surface:#151c24;--s2:#1a232d;--line:#26313d;--text:#e6edf3;--muted:#93a1b0;--accent:#2bb894;--accent-soft:#123a31;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 60px}
+header.hero{background:linear-gradient(135deg,#0e7c66,#0b5c4c);color:#fff;padding:48px 20px 40px}
+header.hero .in{max-width:1080px;margin:0 auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:12px;opacity:.8;font-weight:600}
+h1{font-size:36px;line-height:1.15;margin:8px 0 10px;letter-spacing:-.02em}
+.lead{font-size:17px;opacity:.92;max-width:760px;margin:0}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.toc .in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:16px;overflow-x:auto;font-size:13px}
+nav.toc a{color:var(--muted);text-decoration:none;white-space:nowrap}nav.toc a:hover{color:var(--accent)}
+h2{font-size:24px;margin:48px 0 6px;letter-spacing:-.01em}h2 .n{color:var(--accent);margin-right:8px}
+h3{font-size:17px;margin:24px 0 6px}
+p.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}h1{font-size:28px}}
+.f{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.55}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;color:var(--muted);font-weight:500;border-bottom:1px solid var(--line);padding:7px 8px;font-size:12.5px}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}td.r,th.r{text-align:right}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--s2);border:1px solid var(--line);color:var(--muted)}
+.tag.q{background:#e6f6ec;color:#067647;border-color:transparent}.tag.a{background:#fef3e2;color:#b45309;border-color:transparent}.tag.d{background:#eaf1fd;color:#175cd3;border-color:transparent}
+.step{display:flex;gap:12px}.step .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.step h4{margin:2px 0 2px;font-size:15px}.step p{margin:0;color:var(--muted);font-size:13.5px}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:14px}
+.warn{border-left-color:#b45309;background:#fef3e2;color:#5c3b0a}
+svg text{font-family:Inter,system-ui,sans-serif}
+.fig{width:100%;height:auto;display:block}
+figure{margin:14px 0}figcaption{font-size:12.5px;color:var(--muted);margin-top:6px}
+img.shot{width:100%;border-radius:12px;border:1px solid var(--line)}
+.src li{margin-bottom:6px;font-size:13.5px}.src a{color:var(--accent)}
+.kv{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:5px 0;font-size:14px}.kv b{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div class="eyebrow">E-Baustellen-Planer · Methodik</div>
+  <h1>Methodik und Datenbasis</h1>
+  <p class="lead">Wie der E-Baustellen-Planer aus Bauprogramm, Maschinen und Logistik ein 15-Minuten-Lastprofil berechnet, das Energiesystem der Baustelle dimensioniert und Kosten sowie CO₂ bewertet. Mit allen Annahmen und Quellen. Konfiguriert für den Aushub Wankdorf WA7 (Losinger Marazzi, Bern).</p>
+</div></header>
+<nav class="toc"><div class="in">
+  <a href="#ueberblick">Überblick</a><a href="#hub">Energy Hub</a><a href="#logistik">Logistik</a><a href="#tag">Tagesprofil</a>
+  <a href="#bagger">Bagger</a><a href="#pv">PV &amp; Wetter</a><a href="#dispatch">Dispatch</a><a href="#dim">Dimensionierung</a>
+  <a href="#robust">Robustheit</a><a href="#kosten">Kosten</a><a href="#co2">CO₂</a><a href="#daten">Daten</a><a href="#grenzen">Grenzen</a><a href="#quellen">Quellen</a>
+</div></nav>
+
+<div class="wrap">
+
+<h2 id="ueberblick"><span class="n">01</span>Überblick: die Modellkette</h2>
+<div class="note">Geltungsbereich: Der Prototyp berechnet die Bauphase <b>Tiefbau – Aushub</b>. Verbau (Tiefbau) sowie Rohbau und Ausbau (Hochbau) sind im Tool als Struktur vorbereitet, aber noch nicht berechnet; dort sind Maschinen und Logistik anders (Bohrgeräte, Wasserhaltung, Turmdrehkran, Betonlogistik, Bauheizung).</div>
+<p class="sub">Das Tool rechnet in sieben Schritten. Jeder Schritt ist im Python-Backend (<code>app/backend/model.py</code>) eine eigene Funktion.</p>
+<div class="card">
+<svg class="fig" viewBox="0 0 1000 170" role="img" aria-label="Modellkette in sieben Schritten">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+  <g font-size="13" text-anchor="middle">
+    <g><rect x="4" y="30" width="122" height="90" rx="12" fill="#e3f4ef" stroke="#0e7c66"/><text x="65" y="62" font-weight="700" fill="#0e7c66">1 Logistik</text><text x="65" y="84" font-size="11" fill="#5d6b7c">Fahrten, Umlauf,</text><text x="65" y="99" font-size="11" fill="#5d6b7c">LKW, Auslastung</text></g>
+    <g><rect x="146" y="30" width="122" height="90" rx="12" fill="#e3f4ef" stroke="#0e7c66"/><text x="207" y="62" font-weight="700" fill="#0e7c66">2 Tagesplan</text><text x="207" y="84" font-size="11" fill="#5d6b7c">Arbeitszeit, Pausen</text><text x="207" y="99" font-size="11" fill="#5d6b7c">ArG · LMV · BAFU</text></g>
+    <g><rect x="288" y="30" width="122" height="90" rx="12" fill="#eaf1fd" stroke="#3b82f6"/><text x="349" y="62" font-weight="700" fill="#175cd3">3 Lasten</text><text x="349" y="84" font-size="11" fill="#5d6b7c">Bagger-SoC, E-LKW,</text><text x="349" y="99" font-size="11" fill="#5d6b7c">Grundlast</text></g>
+    <g><rect x="430" y="30" width="122" height="90" rx="12" fill="#fef3e2" stroke="#f59e0b"/><text x="491" y="62" font-weight="700" fill="#b45309">4 Erzeugung</text><text x="491" y="84" font-size="11" fill="#5d6b7c">PV Clear-Sky ×</text><text x="491" y="99" font-size="11" fill="#5d6b7c">Wettertyp</text></g>
+    <g><rect x="572" y="30" width="122" height="90" rx="12" fill="#eaf1fd" stroke="#3b82f6"/><text x="633" y="62" font-weight="700" fill="#175cd3">5 Energy Hub</text><text x="633" y="84" font-size="11" fill="#5d6b7c">Netz/PV/Speicher/</text><text x="633" y="99" font-size="11" fill="#5d6b7c">Aggregat, 15 min</text></g>
+    <g><rect x="714" y="30" width="122" height="90" rx="12" fill="#f1f5f9" stroke="#475569"/><text x="775" y="62" font-weight="700" fill="#334155">6 Kosten &amp; CO₂</text><text x="775" y="84" font-size="11" fill="#5d6b7c">inkl. Diesel-</text><text x="775" y="99" font-size="11" fill="#5d6b7c">Referenz</text></g>
+    <g><rect x="856" y="30" width="140" height="90" rx="12" fill="#f1f5f9" stroke="#475569"/><text x="926" y="62" font-weight="700" fill="#334155">7 Robustheit</text><text x="926" y="84" font-size="11" fill="#5d6b7c">Monte-Carlo über</text><text x="926" y="99" font-size="11" fill="#5d6b7c">Wetter + Last</text></g>
+  </g>
+  <g stroke="#94a3b8" stroke-width="2" marker-end="url(#ar)"><line x1="128" y1="75" x2="143" y2="75"/><line x1="270" y1="75" x2="285" y2="75"/><line x1="412" y1="75" x2="427" y2="75"/><line x1="554" y1="75" x2="569" y2="75"/><line x1="696" y1="75" x2="711" y2="75"/><line x1="838" y1="75" x2="853" y2="75"/></g>
+  <text x="500" y="152" text-anchor="middle" font-size="12" fill="#5d6b7c">Auflösung 15 min (96 Schritte/Tag), simuliert über alle Kalendertage der Bauzeit (Wochenenden inkl.), Ladezustände laufen über Nacht und Wochenende weiter.</text>
+</svg>
+</div>
+<div class="grid g3">
+  <div class="card"><b>Eingaben</b><br><span style="color:var(--muted);font-size:14px">Projekt, Szenario und Bauphase; ≈ 90 Parameter in 8 Gruppen mit Untergruppen. Bagger und LKW werden einzeln aus einem Fahrzeugkatalog zusammengestellt. Jeder Wert hat Quelle oder Annahme.</span></div>
+  <div class="card"><b>Rechenkern</b><br><span style="color:var(--muted);font-size:14px">Deterministische Zeitschritt-Simulation mit regelbasiertem Dispatch, Bisektion für die minimale Netzspitze und Monte-Carlo für Robustheit. Python + NumPy.</span></div>
+  <div class="card"><b>Ausgaben</b><br><span style="color:var(--muted);font-size:14px">Gesamtkonfiguration als Systembild, Lastgang 15 min, Anschluss- und Speicherempfehlung, LKW-Flotte, Kostenaufstellung, CO₂-Bilanz, Normenprüfung, Szenarienvergleich, Bericht als HTML/PDF.</span></div>
+</div>
+
+<h2 id="hub"><span class="n">02</span>Systemgrenze: die Baustelle als Energy Hub</h2>
+<p class="sub">Alle Energieflüsse laufen über einen gemeinsamen Knoten (Baustromverteiler). Lasten links, Quellen rechts.</p>
+<div class="card">
+<svg class="fig" viewBox="0 0 1000 400" role="img" aria-label="Energy-Hub-Schema der Baustelle">
+  <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+  <rect x="380" y="130" width="240" height="120" rx="18" fill="#0e7c66"/>
+  <text x="500" y="178" text-anchor="middle" fill="#fff" font-weight="700" font-size="17">Baustromverteiler</text>
+  <text x="500" y="200" text-anchor="middle" fill="#d1fae5" font-size="12">Energy Hub · Lastmanagement</text>
+  <text x="500" y="220" text-anchor="middle" fill="#d1fae5" font-size="12">NIN 7.04 · SN EN 61439-4</text>
+  <g font-size="13">
+    <rect x="20" y="20" width="250" height="62" rx="12" fill="#eaf1fd" stroke="#3b82f6"/><text x="36" y="46" font-weight="600" fill="#175cd3">E-Bagger (2 × 25 t)</text><text x="36" y="66" font-size="11.5" fill="#5d6b7c">Ladepunkt je Bagger, SoC je Maschine</text>
+    <rect x="20" y="110" width="250" height="62" rx="12" fill="#f3e8ff" stroke="#8b5cf6"/><text x="36" y="136" font-weight="600" fill="#6d28d9">E-LKW Zwischenladen</text><text x="36" y="156" font-size="11.5" fill="#5d6b7c">optional, Tagesdefizit</text>
+    <rect x="20" y="200" width="250" height="62" rx="12" fill="#f1f5f9" stroke="#94a3b8"/><text x="36" y="226" font-weight="600" fill="#334155">Grundlast</text><text x="36" y="246" font-size="11.5" fill="#5d6b7c">Container, Licht, Pumpen</text>
+    <rect x="20" y="290" width="250" height="62" rx="12" fill="#ecfeff" stroke="#06b6d4"/><text x="36" y="316" font-weight="600" fill="#0e7490">Speicher laden</text><text x="36" y="336" font-size="11.5" fill="#5d6b7c">aus PV-Überschuss / Netz-Reserve</text>
+    <rect x="730" y="20" width="250" height="62" rx="12" fill="#f1f5f9" stroke="#334155"/><text x="746" y="46" font-weight="600" fill="#0f1b2a">Netzanschluss (ewb)</text><text x="746" y="66" font-size="11.5" fill="#5d6b7c">63 … 630 A · Leistungspreis</text>
+    <rect x="730" y="110" width="250" height="62" rx="12" fill="#fef3e2" stroke="#f59e0b"/><text x="746" y="136" font-weight="600" fill="#b45309">Mobile PV</text><text x="746" y="156" font-size="11.5" fill="#5d6b7c">Container, Bauzaun, Trailer</text>
+    <rect x="730" y="200" width="250" height="62" rx="12" fill="#e6f6ec" stroke="#10b981"/><text x="746" y="226" font-weight="600" fill="#067647">Batteriespeicher</text><text x="746" y="246" font-size="11.5" fill="#5d6b7c">Peak Shaving / Off-Grid</text>
+    <rect x="730" y="290" width="250" height="62" rx="12" fill="#fdecea" stroke="#ef4444"/><text x="746" y="316" font-weight="600" fill="#b42318">Stromaggregat (HVO/Diesel)</text><text x="746" y="336" font-size="11.5" fill="#5d6b7c">Backup, Off-Grid</text>
+  </g>
+  <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#a2)">
+    <path d="M380 165 C330 165 320 51 272 51"/><path d="M380 180 C330 180 320 141 272 141"/><path d="M380 210 C330 210 320 231 272 231"/><path d="M380 230 C330 230 320 321 272 321"/>
+    <path d="M728 51 C680 51 670 165 622 165"/><path d="M728 141 C680 141 670 180 622 180"/><path d="M728 231 C680 231 670 210 622 210"/><path d="M728 321 C680 321 670 230 622 230"/>
+  </g>
+  <text x="500" y="388" text-anchor="middle" font-size="12" fill="#5d6b7c">Bilanz je 15 min:  Grundlast + Laden(Bagger, LKW, Speicher) = Netz + PV + Speicher entladen + Aggregat − Abregelung</text>
+</svg>
+</div>
+<p>Die Bagger arbeiten aus ihrer eigenen Batterie. Für das Netz zählt nur, <b>wann und wie schnell</b> sie geladen werden. Genau dort setzt das Lastmanagement an. Der Abtransport ist Teil der Systemgrenze: E-LKW laden im Depot (Energie zählt für Kosten und CO₂, nicht für die Baustellenlast) oder zwischendurch auf der Baustelle.</p>
+
+<h2 id="logistik"><span class="n">03</span>Logistikmodell: vom Aushubvolumen zur LKW-Flotte</h2>
+<p class="sub">Die Logistik bestimmt, wie stark die Bagger ausgelastet sind. Damit bestimmt sie auch ihren Energiebedarf. Die LKW-Flotte kann aus mehreren Typen bestehen (z.B. Diesel-Kipper und E-Sattelkipper); gerechnet wird je Typ i.</p>
+<div class="grid g2">
+<div class="f">Masse            m   = V_fest · ρ
+Ladung pro LKW   L_t = min( Nutzlast , V_Mulde · ρ / f_Aufl )
+Fahrten          N   = ⌈ m / L_t ⌉
+Beladezeit       t_B = (L_t / ρ) / Q_Bagger · 60
+Fahrzeit         t_F = 2 · d / v · 60
+Umlaufzeit       t_U = t_B + t_Rangier + t_F + t_Kippen
+
+Je LKW-Typ i    Leistung  q_i = L_i · 60 / t_U,i   [t/h je LKW]
+Soll-Leistung    Q_soll = m / (Arbeitstage · h_prod)   [t/h]
+Flotte           Q_LKW  = Σ n_i · q_i
+Kapazitäten      Ladestellen = min(Bagger, Warteplätze) · 60/(t_B+t_R)
+                 Zufahrten   = Zufahrten · Durchsatz
+Automatisch      n_i so, dass Q_LKW ≥ Q_soll (Mischverhältnis bleibt)
+Manuell          n_i fest → Bauzeit = m / (Q_ist · h_prod)
+Bagger-Auslast.  u = Q_ist/ρ / Σ Q_Bagger</div>
+<div class="card" style="margin:0">
+  <h3 style="margin-top:0">Wankdorf WA7 (Standardwerte)</h3>
+  <div class="kv"><span>Aushub fest / Masse</span><b>18'000 m³ / 36'000 t</b></div>
+  <div class="kv"><span>Ladung pro 4-Achs-Kipper</span><b>18 t ≈ 9 m³ fest</b></div>
+  <div class="kv"><span>Fahrten total</span><b>2'000</b></div>
+  <div class="kv"><span>Arbeitstage / produktive h pro Tag</span><b>30 / 8.25 h</b></div>
+  <div class="kv"><span>Soll-Fahrten pro Stunde</span><b>8.1</b></div>
+  <div class="kv"><span>Umlaufzeit (15 km, 32 km/h)</span><b>76 min</b></div>
+  <div class="kv"><span>Benötigte LKW</span><b>11</b></div>
+  <div class="kv"><span>Bagger-Auslastung</span><b>48 %</b></div>
+  <div class="kv"><span>Engpass</span><b>keiner (Lade-/Warteplätze 11.8 Fahrten/h)</b></div>
+</div>
+</div>
+<div class="note">Bei Wankdorf ist die <b>Transportkette</b> der begrenzende Faktor, nicht die Bagger. Die Bagger warten etwa die Hälfte der Zeit auf LKW. Das senkt ihren Energiebedarf auf rund 230 kWh pro Bagger und Tag.</div>
+
+<h2 id="tag"><span class="n">04</span>Tagesprofil und Schweizer Vorgaben</h2>
+<p class="sub">Arbeits- und Pausenfenster werden als 15-min-Maske erzeugt und automatisch gegen die einschlägigen Vorgaben geprüft.</p>
+<div class="card">
+<svg class="fig" viewBox="0 0 1000 150" role="img" aria-label="Typischer Arbeitstag mit Pausen">
+  <g font-size="11" fill="#5d6b7c" text-anchor="middle">
+    <text x="40" y="140">00</text><text x="160" y="140">04</text><text x="280" y="140">08</text><text x="400" y="140">12</text><text x="520" y="140">16</text><text x="640" y="140">20</text><text x="760" y="140">24</text>
+  </g>
+  <rect x="40" y="40" width="720" height="44" rx="6" fill="#f1f5f9"/>
+  <rect x="250" y="40" width="300" height="44" fill="#3b82f6" opacity=".85"/>
+  <rect x="250" y="40" width="15" height="44" fill="#94a3b8"/>
+  <rect x="310" y="40" width="7.5" height="44" fill="#f59e0b"/>
+  <rect x="400" y="40" width="30" height="44" fill="#f59e0b"/>
+  <rect x="40" y="40" width="210" height="44" fill="#10b981" opacity=".35"/>
+  <rect x="550" y="40" width="210" height="44" fill="#10b981" opacity=".35"/>
+  <rect x="400" y="40" width="30" height="44" fill="#10b981" opacity=".5"/>
+  <g font-size="12" font-weight="600">
+    <text x="145" y="67" text-anchor="middle" fill="#067647">Nachtladen</text>
+    <text x="655" y="67" text-anchor="middle" fill="#067647">Nachtladen</text>
+    <text x="360" y="67" text-anchor="middle" fill="#fff">Aushub</text>
+    <text x="490" y="67" text-anchor="middle" fill="#fff">Aushub</text>
+  </g>
+  <g font-size="11" fill="#0f1b2a">
+    <text x="250" y="30">07:00 Beginn (Rüsten 30′)</text><text x="300" y="104">09:00 Znüni 15′</text>
+    <text x="392" y="30">12–13 Mittag (Laden)</text><text x="520" y="104">17:00 Ende</text>
+  </g>
+  <rect x="800" y="40" width="14" height="14" fill="#3b82f6"/><text x="820" y="52" font-size="11.5">Bagger arbeitet</text>
+  <rect x="800" y="62" width="14" height="14" fill="#f59e0b"/><text x="820" y="74" font-size="11.5">Pause</text>
+  <rect x="800" y="84" width="14" height="14" fill="#10b981" opacity=".5"/><text x="820" y="96" font-size="11.5">Ladefenster</text>
+</svg>
+</div>
+<table>
+<tr><th>Vorgabe</th><th>Regel im Tool</th><th>Standard Wankdorf</th></tr>
+<tr><td><b>ArG Art. 15</b> – Pausen</td><td>&gt; 5.5 h → 15 min, &gt; 7 h → 30 min, &gt; 9 h → 60 min</td><td>9.0 h Arbeitszeit (inkl. Znüni), 60 min Mittag ✓</td></tr>
+<tr><td><b>ArG Art. 10</b> – Tagesarbeit</td><td>Arbeit zwischen 06 und 20 Uhr, sonst bewilligungspflichtig</td><td>07–17 Uhr ✓</td></tr>
+<tr><td><b>ArG Art. 9 / LMV</b> – Wochenarbeitszeit</td><td>≤ 50 h/Woche (Bau); Warnung &gt; 45 h; LMV-Jahressoll ≈ 2112 h</td><td>45 h/Woche ✓ (Mehrstunden über das Jahr ausgleichen)</td></tr>
+<tr><td><b>LMV</b> – Znüni</td><td>15 min Znüni, im Bauhauptgewerbe üblich und als Arbeitszeit angerechnet</td><td>09:00–09:15</td></tr>
+<tr><td><b>BAFU Baulärm-Richtlinie</b></td><td>Bauarbeiten 07–12 / 13–19 Uhr, lärmintensive Arbeiten 07–12 / 13–17 Uhr</td><td>Mittagsruhe 12–13 ✓</td></tr>
+<tr><td><b>Stadt Bern</b> – Baulärmreglement (SSSB 824.3)</td><td>Hinweis: nur schallgedämpfte Maschinen, Bauinspektorat kann Zeiten anordnen</td><td>Info</td></tr>
+<tr><td><b>SVG/VRV</b> – LKW</td><td>Nachtfahrverbot 22–05 Uhr, Sonntagsfahrverbot</td><td>✓</td></tr>
+<tr><td><b>NIN 2025 (SN 411000) 7.04</b>, <b>SN EN 61439-4</b></td><td>Baustelleninstallation und Baustromverteiler; Anschlussgesuch beim VNB</td><td>Hinweis im Tool</td></tr>
+</table>
+<div class="note warn">Die Prüfung ist eine Plausibilitätskontrolle, keine Rechtsberatung. Kantonale und kommunale Auflagen sowie Baubewilligungsauflagen gehen vor.</div>
+
+<h2 id="bagger"><span class="n">05</span>Bagger-Modell: Leistung und Batterie</h2>
+<div class="grid g2">
+<div>
+<div class="f">Mittlere Leistung im Arbeitsfenster
+  P̄ = (P_Leerlauf + u · (P_Arbeit − P_Leerlauf)) · (1 + k_Kälte) · f_Regen
+
+15-min-Wert je Bagger und Schritt
+  P_t = max(0, P̄ · (1 + σ · ε_t)),   ε_t ~ N(0,1)
+
+Batteriebilanz (je Maschine)
+  E_t+1 = E_t − P_t · Δt + P_Lade,t · η · Δt
+  E_min = SoC_min · C_Batt   → darunter: Stillstand
+
+Laden (eingesteckt nachts, am Wochenende,
+optional in der Mittagspause)
+  P_Lade ≤ min(P_Ladepunkt, (C − E)/(η·Δt))</div>
+</div>
+<div class="card" style="margin:0">
+<h3 style="margin-top:0">Kalibrierung</h3>
+<p style="font-size:14px;margin:0 0 8px">Feldmessungen an 7 batterieelektrischen Baggern über drei Jahre: 17 t ≈ <b>28 kWh/h</b>, 35 t ≈ <b>52 kWh/h</b>, je rund 30 % Leerlauf (MDPI WEVJ 2026). Interpoliert für 25 t: ≈ 38–40 kWh/h bei typischer Auslastung.</p>
+<div class="kv"><span>P_Arbeit / P_Leerlauf</span><b>52 kW / 6 kW</b></div>
+<div class="kv"><span>Lastvariabilität σ</span><b>0.15</b></div>
+<div class="kv"><span>Diesel-Referenz Arbeit / Leerlauf</span><b>15 / 3 l/h</b></div>
+<div class="kv"><span>Plausibilisierung Diesel</span><b>R 924: 11–12 l/h Flottenmittel</b></div>
+<div class="kv"><span>Ergebnis Wankdorf</span><b>≈ 233 kWh/Bagger/Tag</b></div>
+</div>
+</div>
+<h3>Fahrzeugkatalog (Auszug)</h3>
+<p style="font-size:14px">Bagger und LKW werden einzeln gewählt; jede Maschine hat eigene Batterie, Ladeleistung, Leistungsaufnahme, Ladeleistung in m³/h und Kostensatz. Gemischte Flotten (z.B. 1 E- + 1 Diesel-Bagger) werden je Maschine simuliert. Alle Werte sind pro Zeile anpassbar. <span class="tag q">Quelle</span> = Herstellerangabe, <span class="tag a">Annahme</span> = Richtwert.</p>
+<table>
+<tr><th>Modell</th><th class="r">Batterie</th><th class="r">Laden</th><th>Bemerkung</th><th>Status</th></tr>
+<tr><td>Volvo EC230 Electric (Gen. 2)</td><td class="r">450 kWh</td><td class="r">DC (150 kW Annahme)</td><td>600 V, 7–8 h Laufzeit lt. Hersteller</td><td><span class="tag q">Quelle</span></td></tr>
+<tr><td>Liebherr R 920 G8-E High Capacity</td><td class="r">282 kWh</td><td class="r">150 kW DC / 44 kW AC</td><td>Vorstellung bauma 2025</td><td><span class="tag q">Quelle</span></td></tr>
+<tr><td>Liebherr R 920 G8-E Standard</td><td class="r">188 kWh</td><td class="r">44 kW AC</td><td>Zwischenladen nötig</td><td><span class="tag q">Quelle</span></td></tr>
+<tr><td>Komatsu PC210LCE-11 / SANY SY215E</td><td class="r">≈ 450 / 420 kWh</td><td class="r">150 / 120 kW</td><td>Richtwerte</td><td><span class="tag a">Annahme</span></td></tr>
+<tr><td>E-Raupenbagger 30 t / E-Mobilbagger 14 t</td><td class="r">550 / 260 kWh</td><td class="r">200 / 80 kW</td><td>generisch</td><td><span class="tag a">Annahme</span></td></tr>
+<tr><td>Diesel: Liebherr R 924, Cat 323, Komatsu PC240LC, 30 t generisch</td><td class="r">–</td><td class="r">–</td><td>14.5–19 l/h im Arbeitsbetrieb</td><td><span class="tag a">Annahme</span></td></tr>
+</table>
+<table style="margin-top:12px">
+<tr><th>LKW-Typ</th><th class="r">Nutzlast / Mulde</th><th class="r">Gesamtgewicht</th><th class="r">Batterie / Verbrauch</th><th>Status</th></tr>
+<tr><td>Mercedes eArocs 400 8×4</td><td class="r">17 t / 12 m³</td><td class="r">32 t</td><td class="r">414 kWh · 1.5 kWh/km</td><td><span class="tag q">Quelle</span></td></tr>
+<tr><td>Volvo FMX Electric 8×4</td><td class="r">16 t / 12 m³</td><td class="r">32 t</td><td class="r">540 kWh · 1.6 kWh/km</td><td><span class="tag q">Quelle</span></td></tr>
+<tr><td>Designwerk, Renault E-Tech C, Scania BEV, E-Kipper 270 kWh, E-Sattelkipper 40 t</td><td class="r">16–24 t</td><td class="r">32–40 t</td><td class="r">270–600 kWh · 1.5–1.9 kWh/km</td><td><span class="tag a">Annahme</span></td></tr>
+<tr><td>Diesel: 3-Achs 26 t, 4-Achs 32 t, Sattelkipper 40 t</td><td class="r">13–25 t</td><td class="r">26–40 t</td><td class="r">28–38 l/100 km</td><td><span class="tag a">Annahme</span></td></tr>
+</table>
+
+<h2 id="pv"><span class="n">06</span>PV und Wetter</h2>
+<div class="grid g2">
+<div class="f">Sonnenstand (Breitengrad 46.96°, Tag des Jahres, MESZ)
+  cos θz = sin φ sin δ + cos φ cos δ cos ω
+
+Clear-Sky-Einstrahlung (Haurwitz)
+  GHI_cs = 1098 · cos θz · exp(−0.057 / cos θz)
+
+PV-Leistung
+  P_PV = kWp · GHI_cs/1000 · PR · f_Ausrichtung · w_t
+
+Wetterfaktor w_t je Tagestyp (geglättetes Rauschen)
+  sonnig 0.92 ± 0.05 · bewölkt 0.45 ± 0.15 · Regen 0.15 ± 0.07</div>
+<div class="card" style="margin:0">
+<h3 style="margin-top:0">Tagestypen</h3>
+<p style="font-size:14px;margin:0">Jeder Kalendertag erhält zufällig einen Wettertyp nach den eingestellten Anteilen (Standard 35 % sonnig, 40 % bewölkt, 25 % Regen). Wettertypen wirken auf:</p>
+<ul style="font-size:14px;margin:8px 0 0;padding-left:18px">
+<li><b>PV-Ertrag</b> (Faktor w_t)</li>
+<li><b>Produktivität</b> an Regentagen (Standard 80 %), dadurch weniger Baggerenergie und eine verlängerte Bauzeit</li>
+<li><b>Saison</b>: Kältemehrverbrauch im Winter (+12 %) und in der Übergangszeit (halber Wert)</li>
+</ul>
+</div>
+</div>
+
+<h2 id="dispatch"><span class="n">07</span>Dispatch-Logik des Energy Hub</h2>
+<p class="sub">Regelbasiert, je 15-min-Schritt. Ziel: die Netzbezugsspitze unter dem Steuerziel T halten, ohne dass ein Bagger stillsteht.</p>
+<div class="grid g2">
+<div class="card" style="margin:0">
+  <div class="step"><div class="num">1</div><div><h4>Bedarf bilden</h4><p>Grundlast + Ladewunsch Bagger + Ladewunsch E-LKW</p></div></div><br>
+  <div class="step"><div class="num">2</div><div><h4>PV zuerst</h4><p>PV deckt den Bedarf; Überschuss lädt den Speicher, der Rest wird abgeregelt oder eingespeist</p></div></div><br>
+  <div class="step"><div class="num">3</div><div><h4>Speicher entlädt</h4><p>wenn der Netto-Bedarf über dem Ziel T liegt (Peak Shaving)</p></div></div><br>
+  <div class="step"><div class="num">4</div><div><h4>Lastmanagement drosselt</h4><p>Ladeleistungen der Bagger und LKW werden reduziert, nicht die Grundlast</p></div></div><br>
+  <div class="step"><div class="num">5</div><div><h4>Aggregat / Überlast</h4><p>Off-Grid: Aggregat, danach unversorgt. Netz: Bezug über T, Überlast über Anschlussgrenze G</p></div></div><br>
+  <div class="step"><div class="num">6</div><div><h4>Speicher nachladen</h4><p>bei freier Reserve bis T. Off-Grid: Aggregat lädt mit Hysterese (SoC 25 % → 70 %)</p></div></div>
+</div>
+<div>
+<div class="f">Netzbezug     P_Netz = max(0, Bedarf − PV − P_Sp,ent − P_Agg − P_gedrosselt)
+Anschluss     G = √3 · U · I · cos φ        (400 V, cos φ 0.95)
+              63 A ≈ 41 kW · 125 A ≈ 82 kW · 250 A ≈ 165 kW
+              400 A ≈ 263 kW · 630 A ≈ 415 kW
+Überlast      max(0, P_Netz − G)
+Speicher      E_t+1 = E_t + (η_c P_lad − P_ent/η_d) Δt,  η_c = η_d = √η_rt</div>
+<figure><img class="shot" src="img/tool_peak.png" alt="Lastgang mit Peak Shaving"><figcaption>Spitzentag mit 282-kWh-Baggern und 200-kWh-Speicher: Der Speicher (grün) übernimmt die Ladespitzen in der Mittagspause und nach Feierabend; der Netzbezug (schwarz) bleibt bei rund 31 kW.</figcaption></figure>
+</div>
+</div>
+
+<h2 id="dim"><span class="n">08</span>Dimensionierung: Anschluss und Speicher</h2>
+<div class="grid g3">
+<div class="card"><b>Minimale Netzspitze (Auto-Ziel)</b><p style="font-size:14px;color:var(--muted);margin:6px 0 0">Bisektion über das Steuerziel T ∈ [0, G]: der kleinste Wert, bei dem in <b>4 unabhängigen Wetter-/Lastrealisationen</b> kein Stillstand, keine Überlast und kein Ladedefizit auftritt. Danach 5 % Marge.</p></div>
+<div class="card"><b>Anschlussempfehlung</b><p style="font-size:14px;color:var(--muted);margin:6px 0 0">Kleinste Standardstufe (63/125/160/250/400/630 A), deren Leistung die simulierte Spitze plus Reserve (Standard 15 %) deckt. Ab 630 A: Hinweis auf Trafostation.</p></div>
+<div class="card"><b>Speicher-Sweep</b><p style="font-size:14px;color:var(--muted);margin:6px 0 0">Für 0–1400 kWh (C-Rate 0.5) wird je der kleinste zulässige Anschluss gesucht und die Projektkosten gerechnet. Empfehlung: die kostengünstigste robuste Variante.</p></div>
+</div>
+
+<h2 id="robust"><span class="n">09</span>Robustheit: Monte-Carlo</h2>
+<p>Mit dem festgelegten Steuerziel werden N Läufe (Standard 30) mit neuen Zufallszahlen für Wetterfolge und Lastvariabilität gerechnet. Ausgewiesen werden der Anteil Läufe ohne Ausfall sowie P5/P50/P95 von Netzspitze, Netzbezug, Stillstand und Aggregattreibstoff. <b>Bewertung:</b> &gt; 95 % robust, 80–95 % knapp, &lt; 80 % nicht robust.</p>
+
+<h2 id="kosten"><span class="n">10</span>Kostenmodell</h2>
+<div class="grid g2">
+<div class="f">Netzstrom      kWh_Netz · (Energie + Netznutzung + Abgaben)
+Leistungspreis Σ_Monate P_max,Monat · CHF/kW/Mt  (anteilig)
+Anschluss      einmalig je Stufe + Verteiler-Miete/Woche
+Bagger         Σ Maschinen · Arbeitstage · CHF/Tag (je Modell)
+Maschinist     Bagger · (h_prod + 0.5 h) · Tage · CHF/h
+Antransport    Bagger · CHF (Tieflader hin und zurück)
+LKW            Σ_i n_i · (h_prod + 0.5 h) · Tage · CHF/h_i (inkl. Fahrer)
+LSVA           Σ_i km_i · Gesamtgewicht_i · Rp/tkm · (1 − E-Rabatt)
+Treibstoff     Liter · CHF/l   (Bagger, LKW, Aggregat)
+E-LKW Depot    kWh · Depot-Strompreis
+Komponenten    Miete:  Grösse · CHF/Einheit/Woche · Wochen
+               Kauf:   CAPEX · Wochen / (Lebensdauer · Einsatzwochen/Jahr)
+Eigene         einmalig | pro Woche | pro Tag | pro m³ | pro kWh</div>
+<div class="card" style="margin:0">
+<h3 style="margin-top:0">Diesel-Referenz</h3>
+<p style="font-size:14px;margin:0">Jedes Szenario wird automatisch mit einer Diesel-Referenz verglichen: gleiche Logistik, Diesel-Bagger und 4-Achs-Diesel-Kipper (Euro 6, LSVA), Maschinist und Antransport, 63-A-Anschluss nur für die Grundlast. Daraus folgen Mehrkosten und CO₂-Vermeidungskosten (CHF/t).</p>
+<div class="kv" style="margin-top:10px"><span>Wankdorf Diesel-Referenz</span><b>CHF 562'500 · 72.5 t CO₂e</b></div>
+<div class="kv"><span>E-Bagger + Netz (Smart Charging)</span><b>CHF 598'700 (+6.4 %) · 60.6 t</b></div>
+<div class="kv"><span>Voll-elektrisch inkl. E-LKW</span><b>CHF 596'700 (+5.1 %) · 11.0 t</b></div>
+<div class="kv"><span>davon LSVA Diesel-Referenz (11 Kipper)</span><b>CHF 45'900</b></div>
+</div>
+</div>
+
+<h2 id="co2"><span class="n">11</span>CO₂-Methode</h2>
+<div class="grid g2">
+<div>
+<div class="f">CO₂e = Σ Aktivität_i · EF_i
+
+Diesel      l · (EF_TtW 2.65 + EF_WtT 0.40) = 3.05 kg/l
+Strom       kWh · 94 g/kWh  (CH-Verbrauchermix 2022–24, BFE 2026)
+HVO         l · 0.55 kg/l   (Annahme, rohstoffabhängig)
+PV grau     kWh genutzt · 40 g/kWh
+Speicher    kWh · 70 kg/kWh · Projektwochen / (Lebensdauer · 52)</div>
+<p style="font-size:14px">Wie im HSLU-Praxisbericht wird Diesel <b>Well-to-Wheel</b> bilanziert (inkl. Vorkette, analog KBOB). Nur so bleibt der Vergleich mit Strom fair. Alle Faktoren und die Systemgrenze (Transport ja/nein, graue Emissionen ja/nein) sind im Tool direkt änderbar, mit Vorlagen für verschiedene Strommixe.</p>
+</div>
+<figure style="margin:0"><img class="shot" src="img/tool_co2.png" alt="CO2-Tab"><figcaption>CO₂-Tab: Bilanz nach Quelle, Methode mit den aktuell gewählten Faktoren und Schnellanpassung.</figcaption></figure>
+</div>
+<div class="note">Erkenntnis Wankdorf: Rund <b>97 % der verbleibenden Emissionen</b> im Szenario «E-Bagger + Netz» stammen aus dem Diesel-Abtransport. Der Hebel liegt bei der Transportkette. Das bestätigt auch der HSLU-Praxisbericht.</div>
+
+<h2 id="daten"><span class="n">12</span>Datenbasis</h2>
+<p class="sub">Alle Daten sind <b>synthetisch, aber repräsentativ</b>. Legende: <span class="tag q">Quelle</span> belegter Wert · <span class="tag d">Projekt</span> Vorgabe Losinger Marazzi · <span class="tag a">Annahme</span> begründete Annahme, im Tool änderbar.</p>
+<table>
+<tr><th>Bereich</th><th>Parameter</th><th class="r">Wert</th><th>Herkunft</th></tr>
+<tr><td>Projekt</td><td>Aushubvolumen, Bauzeit, Bagger</td><td class="r">18'000 m³, 6 Wo., 2 × 25 t</td><td><span class="tag d">Projekt</span> Losinger Marazzi</td></tr>
+<tr><td>Projekt</td><td>Baugrube L × B × T</td><td class="r">92 × 45 × 4.4 m</td><td><span class="tag a">Annahme</span> aus Grundriss abgeleitet</td></tr>
+<tr><td>Material</td><td>Rohdichte / Auflockerung</td><td class="r">2.0 t/m³ / 1.25</td><td><span class="tag a">Annahme</span> Kies/Moräne Bern</td></tr>
+<tr><td>Bagger</td><td>Energieverbrauch 17 t / 35 t</td><td class="r">28 / 52 kWh/h</td><td><span class="tag q">Quelle</span> MDPI WEVJ 17(2) 62</td></tr>
+<tr><td>Bagger</td><td>Batterie Volvo EC230 E / Liebherr R 920 G8-E</td><td class="r">450 / 188–282 kWh</td><td><span class="tag q">Quelle</span> Hersteller</td></tr>
+<tr><td>Bagger</td><td>Diesel 24 t</td><td class="r">11–12 l/h</td><td><span class="tag q">Quelle</span> Liebherr Telematik R 924</td></tr>
+<tr><td>Bagger</td><td>Schnelllader ≥ 20 t</td><td class="r">≈ CHF 80'000</td><td><span class="tag q">Quelle</span> HSLU-Praxisbericht 2026</td></tr>
+<tr><td>LKW</td><td>eArocs 400 Batterie / Reichweite</td><td class="r">414 kWh / ≤ 200 km</td><td><span class="tag q">Quelle</span> Mercedes-Benz Trucks</td></tr>
+<tr><td>LKW</td><td>Verbrauch E / Diesel (4-Achs-Kipper)</td><td class="r">1.5 kWh/km / 32 l/100 km</td><td><span class="tag a">Annahme</span></td></tr>
+<tr><td>LKW</td><td>LSVA Euro 6 (Kat. III) / E-LKW</td><td class="r">2.39 Rp/tkm / 100 % Rabatt</td><td><span class="tag q">Quelle</span> BAZG; E-LKW befreit bis 2030 (LSVA-Reform 2026)</td></tr>
+<tr><td>LKW</td><td>Distanz Deponie / Geschwindigkeit</td><td class="r">15 km / 32 km/h</td><td><span class="tag a">Annahme</span></td></tr>
+<tr><td>Netz</td><td>Leistungspreis / Netznutzung</td><td class="r">18 CHF/kW/Mt / 5.45 Rp</td><td><span class="tag q">Quelle</span> ewb Business 2026</td></tr>
+<tr><td>Netz</td><td>Energiepreis, Abgaben</td><td class="r">13.0 + 3.9 Rp/kWh</td><td><span class="tag a">Annahme</span></td></tr>
+<tr><td>Netz</td><td>Anschlusskosten je Stufe</td><td class="r">2.5–40 kCHF</td><td><span class="tag a">Annahme</span> eher hoch: ewb erhebt bei befristeten Anschlüssen keinen Netzkostenbeitrag und verrechnet effektive Kosten; CKW pauschal CHF 600–1'150 (2024)</td></tr>
+<tr><td>CO₂</td><td>Strom CH-Verbrauchermix</td><td class="r">94 g/kWh</td><td><span class="tag q">Quelle</span> BFE 2026</td></tr>
+<tr><td>CO₂</td><td>Diesel Vorkette</td><td class="r">0.40 kg/l</td><td><span class="tag q">Quelle</span> BFE Energieetikette 2026</td></tr>
+<tr><td>Kosten</td><td>Diesel</td><td class="r">2.20 CHF/l</td><td><span class="tag a">Annahme</span></td></tr>
+<tr><td>Kosten</td><td>Bagger E / Diesel (22–25 t)</td><td class="r">950–1'100 / 700–750 CHF/Tag</td><td><span class="tag a">Annahme</span> ohne Fahrer und Energie</td></tr>
+<tr><td>Kosten</td><td>Maschinist / Antransport</td><td class="r">95 CHF/h / 3'000 CHF je Bagger</td><td><span class="tag a">Annahme</span></td></tr>
+<tr><td>Kosten</td><td>LKW inkl. Fahrer (Diesel / E)</td><td class="r">115–140 / 145–165 CHF/h</td><td><span class="tag a">Annahme</span> je Typ</td></tr>
+<tr><td>Kosten</td><td>Mieten Speicher, PV, Lader</td><td class="r">s. Tool</td><td><span class="tag a">Annahme</span> Marktübliche Grössenordnung</td></tr>
+</table>
+
+<h2 id="grenzen"><span class="n">13</span>Grenzen und Validierung</h2>
+<div class="grid g2">
+<div class="card" style="margin:0"><b>Vereinfachungen</b>
+<ul style="font-size:14px;padding-left:18px;margin:8px 0 0">
+<li>Regelbasierter Dispatch, keine Optimierung mit Vorausschau (konservativ)</li>
+<li>Bagger-Last als 15-min-Mittel; Lastspitzen im Sekundenbereich (Hydraulik) liegen in der Maschinenbatterie</li>
+<li>Logistik als stationärer Fluss, ohne Warteschlangen-Simulation</li>
+<li>PV-Modell Clear-Sky × Tagestyp, keine Messdaten (Meteonorm/PVGIS als Erweiterung)</li>
+<li>Tarife und Mieten als Projektmittel, ohne Hoch-/Niedertarif</li>
+</ul></div>
+<div class="card" style="margin:0"><b>Nächste Validierungsschritte</b>
+<ul style="font-size:14px;padding-left:18px;margin:8px 0 0">
+<li>Telemetrie der eingesetzten E-Bagger (kWh/h, SoC-Verlauf)</li>
+<li>Lastgangmessung am Baustromverteiler (z.B. Enflate-Box, Zähler ewb)</li>
+<li>Offerte ewb für Bauanschluss und Netzkostenbeitrag</li>
+<li>Reale Umlaufzeiten der Transportunternehmer (GPS)</li>
+<li>Abgleich der Ergebnisse mit den HSLU-Pilotbaustellen</li>
+</ul></div>
+</div>
+
+<h2 id="quellen"><span class="n">14</span>Quellen</h2>
+<ol class="src">
+<li>von dem Berge, K. et al. (2026). <i>Elektrifizierung städtischer Baustellen – Erkenntnisse aus drei Pilotbaustellen in Zürich, Basel und Luzern.</i> Hochschule Luzern.</li>
+<li>EBP (2025). <i>Wege zu Netto-Null für Baumaschinen in der Schweiz.</i></li>
+<li>MDPI World Electric Vehicle Journal 17(2):62 (2026). <i>The Construction Site of Tomorrow</i> – Felddaten 7 E-Bagger. <a href="https://www.mdpi.com/2032-6653/17/2/62">mdpi.com</a></li>
+<li>Volvo CE – EC230 Electric. <a href="https://www.volvoce.com/europe/en/products/electric-machines/ec230-electric/">volvoce.com</a>; Equipment World (2025) zur 450-kWh-Generation.</li>
+<li>Liebherr – R 920 G8-E, bauma 2025. <a href="https://www.liebherr.com/en-ca/n/r-920-g8-e-presenting-the-first-battery-powered-electric-crawler-excavator-at-bauma-2025-152324-3721326">liebherr.com</a></li>
+<li>Liebherr – R 924 Litronic, Telematik-Verbrauch. <a href="https://www.liebherr.com/en-ch/products/excavators/crawler-excavators/r-924-3910668">liebherr.com</a></li>
+<li>Mercedes-Benz Trucks – eArocs 400. <a href="https://www.mercedes-benz-trucks.com/int/en/trucks/earocs-400.html">mercedes-benz-trucks.com</a></li>
+<li>Stadt Bern / ewb – Stromtarife 2026. <a href="https://www.bern.ch/mediencenter/medienmitteilungen/aktuell_ptk/anpassung-der-stromtarife-fuer-2026/dokumente/tabelle-stromtarife-2026.pdf/download">bern.ch</a></li>
+<li>BFE (2026). Energieetikette – CO₂-Faktoren Strom und Treibstoffe. <a href="https://pubdb.bfe.admin.ch/de/publication/download/12674">pubdb.bfe.admin.ch</a></li>
+<li>BAFU (2011). <i>Baulärm-Richtlinie.</i> <a href="https://www.bafu.admin.ch/dam/bafu/de/dokumente/laerm/uv-umwelt-vollzug/baulaerm-richtliniestand2011.pdf.download.pdf/baulaerm-richtliniestand2011.pdf">bafu.admin.ch</a></li>
+<li>Stadt Bern – Baulärmgesuch / Reglement zur Bekämpfung des Baulärms (SSSB 824.3). <a href="https://www.bern.ch/themen/planen-und-bauen/baubewilligung/baulaerm/download/BaulrmGesuch.pdf">bern.ch</a></li>
+<li>Arbeitsgesetz (ArG) Art. 9, 10, 15; Landesmantelvertrag Bauhauptgewerbe (LMV) 2026–2031.</li>
+<li>Electrosuisse – NIN 2025 (SN 411000), Kap. 7.04; SN EN 61439-4 Baustromverteiler.</li>
+<li>Smart charging of battery-electric construction machinery – Case study The Hague (EVS38, 2025). <a href="https://research.hva.nl/en/publications/smart-charging-of-battery-electric-construction-machinery-at-cons/">research.hva.nl</a></li>
+</ol>
+<p style="color:var(--muted);font-size:13px;margin-top:30px">E-Baustellen-Planer · Prototyp für Losinger Marazzi · Stand 30. November 2026. Weitere Dokumente: <a href="Produkt.html" style="color:var(--accent)">Produktbeschreibung</a> · <a href="Marktrecherche.html" style="color:var(--accent)">Marktrecherche</a></p>
+</div>
+</body>
+</html>

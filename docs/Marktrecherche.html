@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marktrecherche Baustellen-EMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f8;--surface:#fff;--s2:#f8fafb;--line:#e3e8ee;--text:#0f1b2a;--muted:#5d6b7c;--accent:#0e7c66;--accent-soft:#e3f4ef;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1218;--surface:#151c24;--s2:#1a232d;--line:#26313d;--text:#e6edf3;--muted:#93a1b0;--accent:#2bb894;--accent-soft:#123a31;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1218;--surface:#151c24;--s2:#1a232d;--line:#26313d;--text:#e6edf3;--muted:#93a1b0;--accent:#2bb894;--accent-soft:#123a31;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 60px}
+header.hero{background:linear-gradient(135deg,#1e293b,#0e7c66);color:#fff;padding:48px 20px 40px}
+header.hero .in{max-width:1120px;margin:0 auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:12px;opacity:.8;font-weight:600}
+h1{font-size:36px;line-height:1.15;margin:8px 0 10px;letter-spacing:-.02em}.lead{font-size:17px;opacity:.92;max-width:800px;margin:0}
+h2{font-size:24px;margin:46px 0 6px;letter-spacing:-.01em}h2 .n{color:var(--accent);margin-right:8px}
+p.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr}h1{font-size:28px}}
+.big{font-size:32px;font-weight:700;letter-spacing:-.02em;color:var(--accent)}
+.lbl{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;color:var(--muted);font-weight:500;border-bottom:1px solid var(--line);padding:8px;font-size:12.5px;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}td.c,th.c{text-align:center}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--s2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.ch{background:#fdecea;color:#b42318;border-color:transparent}.de{background:#f1f5f9;color:#334155;border-color:transparent}.at{background:#fef3e2;color:#b45309;border-color:transparent}.int{background:#eaf1fd;color:#175cd3;border-color:transparent}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%}.f{background:#0e7c66}.p{background:linear-gradient(90deg,#0e7c66 50%,#e3e8ee 50%)}.n{background:#e3e8ee}
+.cat{border-top:3px solid var(--accent)}
+.cat h3{margin:0 0 6px;font-size:16px}.cat ul{margin:6px 0 0;padding-left:18px;font-size:14px}.cat li{margin-bottom:4px}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:14.5px}
+.paper{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.paper .yr{font-weight:700;color:var(--accent)}.paper b{display:block}.paper span{font-size:13.5px;color:var(--muted)}
+.src li{margin-bottom:6px;font-size:13.5px;word-break:break-word}.src a{color:var(--accent)}
+svg text{font-family:Inter,system-ui,sans-serif}.fig{width:100%;height:auto;display:block}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div class="eyebrow">eBaustelle · Marktrecherche · Stand November 2026</div>
+  <h1>Energiemanagement für Baustellen: Markt und Forschung in CH, DE und AT</h1>
+  <p class="lead">Welche Lösungen gibt es für die Planung und den Betrieb der Energieversorgung elektrifizierter Baustellen? Eine Übersicht über kommerzielle Produkte, mobile Speicher, Lade- und Messlösungen sowie die angewandte Forschung, als Grundlage für den Losinger-Marazzi-Prototyp.</p>
+</div></header>
+
+<div class="wrap">
+
+<h2><span class="n">00</span>Kernaussagen</h2>
+<div class="grid g4">
+  <div class="card"><div class="big">1</div><div class="lbl">dediziertes Planungstool eines Herstellers (Liebherr Energy Planner). Sonst nur Hardware mit Controller</div></div>
+  <div class="card"><div class="big">0</div><div class="lbl">gefundene Schweizer Software, die Baulogistik, Ladeplanung und Kosten/CO₂ integriert</div></div>
+  <div class="card"><div class="big">≈ 75</div><div class="lbl">EMS-Anbieter in der Schweiz (ems-vergleich.ch), fast alle für Gebäude/Areale</div></div>
+  <div class="card"><div class="big">−46 %</div><div class="lbl">Netzspitze durch Smart Charging + temporäre Batterie (Fallstudie Den Haag, EVS38)</div></div>
+</div>
+<div class="note"><b>Fazit:</b> Der Markt ist <b>hardwaregetrieben</b>. Mobile Speicher (Liebherr, Atlas Copco, Volvo, Wacker Neuson, Bredenoord) bringen eigene Controller für Peak Shaving mit. Eine herstellerneutrale <b>Planungsschicht</b> fehlt: eine, die Bauprogramm, Logistik, Maschinenmix, Netzanschluss, Speicher, Kosten und CO₂ gemeinsam betrachtet. Das deckt sich mit der zentralen Empfehlung des HSLU-Praxisberichts: «ein Profil statt einer Zahl» und der Forderung nach einer «neuen Planungs- und Monitoring-Lösung».</div>
+
+<h2><span class="n">01</span>Marktlandkarte</h2>
+<p class="sub">Positionierung nach Funktionsschwerpunkt (horizontal) und Integrationsgrad mit Bauprozessen (vertikal).</p>
+<div class="card">
+<svg class="fig" viewBox="0 0 1000 470" role="img" aria-label="Marktlandkarte">
+  <rect x="80" y="20" width="900" height="400" fill="none" stroke="#e3e8ee"/>
+  <line x1="380" y1="20" x2="380" y2="420" stroke="#e3e8ee" stroke-dasharray="4 4"/><line x1="680" y1="20" x2="680" y2="420" stroke="#e3e8ee" stroke-dasharray="4 4"/>
+  <line x1="80" y1="220" x2="980" y2="220" stroke="#e3e8ee" stroke-dasharray="4 4"/>
+  <g font-size="12.5" fill="#5d6b7c" text-anchor="middle"><text x="230" y="445">Hardware (Speicher / Lader)</text><text x="530" y="445">Betrieb / EMS / Monitoring</text><text x="830" y="445">Planung &amp; Dimensionierung</text></g>
+  <g font-size="12.5" fill="#5d6b7c"><text x="20" y="60" transform="rotate(-90 20 60)" text-anchor="end">Integration Bauprozess →</text></g>
+  <g font-size="12" font-weight="600">
+    <circle cx="190" cy="300" r="9" fill="#334155"/><text x="204" y="304">Atlas Copco ZBC + ECO Controller</text>
+    <circle cx="150" cy="350" r="9" fill="#334155"/><text x="164" y="354">Volvo PU500</text>
+    <circle cx="260" cy="380" r="9" fill="#334155"/><text x="274" y="384">Wacker Neuson Charging Box</text>
+    <circle cx="140" cy="250" r="9" fill="#b42318"/><text x="154" y="254">Liebherr Liduro Power Port</text>
+    <circle cx="300" cy="330" r="9" fill="#175cd3"/><text x="230" y="320">Bredenoord Battery Box</text>
+    <circle cx="120" cy="395" r="9" fill="#b42318"/><text x="134" y="410">CleverTrailer</text>
+    <circle cx="330" cy="400" r="9" fill="#334155"/><text x="300" y="416">EnBW mobil</text>
+    <circle cx="470" cy="370" r="9" fill="#334155"/><text x="484" y="374">ABB / Schneider EMS</text>
+    <circle cx="560" cy="330" r="9" fill="#b42318"/><text x="574" y="334">Enflate-Box (Messung)</text>
+    <circle cx="470" cy="290" r="9" fill="#b42318"/><text x="484" y="294">Cablex eCube</text>
+    <circle cx="820" cy="150" r="10" fill="#b42318"/><text x="760" y="135">Liebherr Energy Planner</text>
+    <circle cx="610" cy="170" r="9" fill="#b45309"/><text x="624" y="174">maxE (Miba, Swietelsky)</text>
+    <circle cx="760" cy="90" r="9" fill="#334155"/><text x="660" y="75">ForBat@Bau (TUM)</text>
+    <circle cx="650" cy="250" r="9" fill="#175cd3"/><text x="664" y="254">HvA Smart Charging</text>
+    <rect x="845" y="44" width="125" height="48" rx="10" fill="#0e7c66"/><text x="907" y="64" text-anchor="middle" fill="#fff">eBaustelle</text><text x="907" y="82" text-anchor="middle" fill="#d1fae5" font-weight="500" font-size="11">E-Baustellen-Planer</text>
+  </g>
+  <g font-size="11.5"><circle cx="100" cy="462" r="5" fill="#b42318"/><text x="110" y="466">CH</text><circle cx="150" cy="462" r="5" fill="#334155"/><text x="160" y="466">DE / int. Hersteller</text><circle cx="290" cy="462" r="5" fill="#b45309"/><text x="300" y="466">AT</text><circle cx="340" cy="462" r="5" fill="#175cd3"/><text x="350" y="466">NL</text></g>
+</svg>
+</div>
+
+<h2><span class="n">02</span>Kategorien und Anbieter</h2>
+<div class="grid g3">
+  <div class="card cat"><h3>Planungssoftware</h3><p class="lbl">Leistungs-/Energiebedarf je Bauphase, Netz- und Speicherwahl</p>
+    <ul><li><b>Liebherr Energy Planner</b>: browserbasiert, Standort auf Karte, Netzanschlusspunkte mit Kostenindikatoren, Maschinenbibliothek, Bedarf je Bauphase, Auswahl Speicher/Stromquelle</li>
+    <li><b>ForBat@Bau</b> (TUM, Forschung): integriertes Planungs- und Betriebstool</li></ul></div>
+  <div class="card cat"><h3>Mobile Speicher mit Controller</h3><p class="lbl">Peak Shaving, Netzersatz, Hybrid mit Aggregat</p>
+    <ul><li><b>Liebherr Liduro Power Port</b>: LPO 100, 62–145 kVA; mittlere/grosse Varianten 300–1200 kWh in Entwicklung; STRABAG-Einsatz bei Zürich 2026</li>
+    <li><b>Atlas Copco ZBC/ZBP</b> + ECO Controller + Fleetlink-Cloud</li>
+    <li><b>Volvo PU500</b>: bis 540 kWh, ohne Netzanschluss</li>
+    <li><b>Wacker Neuson Charging Box</b>: 25 kWh, 50 kVA</li>
+    <li><b>Mecalac Powerpack</b> (mit GCK)</li>
+    <li><b>Bredenoord Battery Box</b> (NL, aktiv in DE): 15–600 kW Mietflotte</li>
+    <li><b>EnBW</b> mobile Batteriespeicher als Komplettservice</li></ul></div>
+  <div class="card cat"><h3>EMS, Laden und Messen</h3><p class="lbl">Betrieb, Lademanagement, Monitoring</p>
+    <ul><li><b>ABB</b>: Lade- und Lastmanagement, Speicherlösungen (z.B. Raststätte Inseli)</li>
+    <li><b>Schneider EcoStruxure</b>, energielenker, reev: generisches Lastmanagement</li>
+    <li><b>Enflate-Box</b>: hochaufgelöste Verbrauchsmessung (HSLU-Pilot Zürich, ±8 % zum EVU-Zähler)</li>
+    <li><b>Cablex</b>: mobile Speichereinheit eCube, Ladeinfrastruktur</li>
+    <li><b>CleverTrailer</b> (Lyss): Solar-/Wind-Anhänger mit Batterie als Aggregat-Ersatz</li></ul></div>
+</div>
+
+<h2><span class="n">03</span>Länderübersicht</h2>
+<div class="grid g3">
+  <div class="card"><span class="tag ch">Schweiz</span>
+    <p style="font-size:14px;margin:10px 0 0">Starke Pilotlandschaft (Zürich, Basel, Luzern; HSLU/Innosuisse), Hersteller-Präsenz (Liebherr Nussbaumen, Robert Aebi, Aggeler), Beratung (ecoforce), Messung (Enflate). <b>Kein</b> spezialisiertes Baustellen-EMS gefunden. Rund 75 EMS-Anbieter, fast alle für Gebäude, Areale und Ladeparks. Energieversorger sehen heute keine Netzprobleme, fordern aber frühe Einbindung bei Skalierung.</p></div>
+  <div class="card"><span class="tag de">Deutschland</span>
+    <p style="font-size:14px;margin:10px 0 0">Grösster Markt für Miet-Speicher (Atlas Copco, EnBW, Bredenoord, Zeppelin/Rental-Anbieter). Forschung: <b>ForBat@Bau</b> (TUM, Prof. Lienkamp) entwickelt ein integriertes Planungs- und Betriebstool; <b>Volta Via</b>: 153-kWh-Speicher versorgt 11 E-Maschinen inkl. 25-t-Bagger im Strassenbau. BG BAU fördert Akku-Verdichter aus Arbeitsschutzgründen.</p></div>
+  <div class="card"><span class="tag at">Österreich</span>
+    <p style="font-size:14px;margin:10px 0 0">Projekt <b>maxE</b> (FFG/Klimafonds, Miba Battery Systems, Swietelsky): Sektorkopplung und Pufferspeicher für Gross- und Tagesbaustellen, ohne Spannungsqualität am Netz zu gefährden; E-Bagger auf der Wiedner Hauptstrasse Wien. <b>Kreisel Electric</b> als Batterielieferant (u.a. Suncar). TU-Wien-Arbeiten zu Baustromverbrauch und fossilfreier Abwicklung.</p></div>
+</div>
+
+<h2><span class="n">04</span>Funktionsvergleich</h2>
+<p class="sub"><span class="dot f"></span> vorhanden · <span class="dot p"></span> teilweise · <span class="dot n"></span> nicht vorhanden / nicht belegt. Beurteilt nach öffentlich verfügbaren Informationen.</p>
+<div class="card" style="overflow-x:auto">
+<table>
+<tr><th>Lösung</th><th>Land</th><th class="c">Lastprofil 15 min</th><th class="c">Netzanschluss-Dimensionierung</th><th class="c">Speicher-Sizing</th><th class="c">Baulogistik / LKW</th><th class="c">Wetter / PV</th><th class="c">Kosten</th><th class="c">CO₂</th><th class="c">Off-Grid</th><th class="c">Szenarien / Robustheit</th><th class="c">herstellerneutral</th></tr>
+<tr><td><b>Liebherr Energy Planner</b></td><td><span class="tag de">DE/CH</span></td><td class="c"><span class="dot p"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot p"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot p"></span></td><td class="c"><span class="dot p"></span></td><td class="c"><span class="dot n"></span></td></tr>
+<tr><td><b>Atlas Copco ECO Controller</b></td><td><span class="tag de">SE/DE</span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot p"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot n"></span></td></tr>
+<tr><td><b>Mobile Speicher (Volvo, Wacker, Bredenoord, EnBW)</b></td><td><span class="tag int">div.</span></td><td class="c"><span class="dot p"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot p"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot n"></span></td></tr>
+<tr><td><b>Generische EMS (ABB, Schneider)</b></td><td><span class="tag int">int.</span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot p"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot p"></span></td><td class="c"><span class="dot p"></span></td><td class="c"><span class="dot p"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot f"></span></td></tr>
+<tr><td><b>Enflate-Box</b></td><td><span class="tag ch">CH</span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot p"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot f"></span></td></tr>
+<tr><td><b>ForBat@Bau (Forschung)</b></td><td><span class="tag de">DE</span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot p"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot p"></span></td><td class="c"><span class="dot p"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot n"></span></td><td class="c"><span class="dot f"></span></td></tr>
+<tr style="background:var(--accent-soft)"><td><b>E-Baustellen-Planer</b> (Prototyp)</td><td><span class="tag ch">CH</span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot f"></span></td></tr>
+</table>
+</div>
+
+<h2><span class="n">05</span>Forschungslandschaft</h2>
+<p class="sub">Angewandte Forschung zur Energieplanung auf Baustellen, chronologisch.</p>
+<div class="card">
+  <div class="paper"><div class="yr">2021</div><div><b>BKK / Bergen Energy Lab – Electrification of construction sites</b><span>Leistungs- und Energiebedarf variieren stark nach Bauphase; Batterien für Peak Shaving; rund −50 % Netzentgelt durch Planung und Speicher (Norwegen, Oslo-Erfahrungen).</span></div></div>
+  <div class="paper"><div class="yr">2021–23</div><div><b>TU Wien – Omann (2021), Appl (2023)</b><span>Abwicklung von Bauvorhaben ohne fossile Energieträger; Reduktionspotenzial des Baustromverbrauchs.</span></div></div>
+  <div class="paper"><div class="yr">2022–25</div><div><b>maxE (AT) – FFG/Klimafonds</b><span>Pufferspeicher für hohe Leistung und Energiespeicherung, Sektorkopplung für batterieelektrische Fahrzeuge und Maschinen auf Gross- und Tagesbaustellen.</span></div></div>
+  <div class="paper"><div class="yr">2025</div><div><b>EBP – Wege zu Netto-Null für Baumaschinen in der Schweiz</b><span>Bagger und Materialtransporte sind die grössten Energietreiber; Ladeleistungskategorien; Lademanagement senkt teure Lastspitzen.</span></div></div>
+  <div class="paper"><div class="yr">2025</div><div><b>Smart Charging of Battery-Electric Construction Machinery – Den Haag (EVS38)</b><span>Phasenbasierte Energiebedarfsschätzung; Smart Charging + temporäre Batterien senken Netzspitzen um bis zu 46 %.</span></div></div>
+  <div class="paper"><div class="yr">2025</div><div><b>ICAE 2025 – Electrified construction machinery in district grids (Schweden)</b><span>Gekoppelte Simulation Baumaschinen, PV/Wind und Verteilnetz; erneuerbare-basiertes Smart Charging; Spannungsschwankungen.</span></div></div>
+  <div class="paper"><div class="yr">2025</div><div><b>Suncar ZE150W (BFE)</b><span>Über 250 batterieelektrische Raupenbagger (2–30 t) im europäischen Einsatz.</span></div></div>
+  <div class="paper"><div class="yr">2026</div><div><b>MDPI WEVJ 17(2):62 – The Construction Site of Tomorrow</b><span>Drei Jahre Felddaten von 7 E-Baggern: 17 t ≈ 28 kWh/h, 35 t ≈ 52 kWh/h, ≈ 30 % Leerlauf.</span></div></div>
+  <div class="paper"><div class="yr">2026</div><div><b>HSLU – Elektrifizierung städtischer Baustellen</b><span>Drei Pilotbaustellen; Anschlüsse systematisch überdimensioniert (250 A bestellt, 63 A hätte gereicht); −87 bis −93 % CO₂; Restemissionen aus dem Transport.</span></div></div>
+  <div class="paper"><div class="yr">2026</div><div><b>ForBat@Bau (TUM), Volta Via (DE)</b><span>Ganzheitliche Planung mit Bauprozess, Maschinen, Speicher, Ladeinfrastruktur und Netzanschluss; Strassenbau mit 153-kWh-Speicher für 11 Maschinen.</span></div></div>
+  <div class="paper"><div class="yr">2026</div><div><b>Chalmers MSc-Arbeiten; Digital-Twin-Framework (Linearinfrastruktur)</b><span>Unterwerk-Kapazität vs. Laden; Batterie-Peak-Shaving wirtschaftlich abhängig von Preis und Spitzenhöhe; Water-Filling-Ladeoptimierung über fünf Bauphasen.</span></div></div>
+</div>
+
+<h2><span class="n">06</span>Lücke und Positionierung</h2>
+<div class="grid g2">
+  <div class="card"><h3 style="margin:0 0 6px">Was der Markt nicht abdeckt</h3>
+    <ul style="font-size:14px;padding-left:18px;margin:0">
+      <li>Kopplung von <b>Baulogistik</b> (LKW-Umlauf, Zufahrten, Warteplätze) mit dem <b>Energiebedarf</b></li>
+      <li><b>Arbeitszeit- und Pausenregeln</b> (ArG, LMV, Baulärm) als Treiber des Ladeprofils</li>
+      <li><b>Herstellerneutraler</b> Vergleich: Netz vs. Speicher vs. Off-Grid, Miete vs. Kauf</li>
+      <li><b>Robustheit</b> über Wetter und Lastvariabilität statt Einzelwert</li>
+      <li>Transparente, anpassbare <b>CO₂-Methode</b> (KBOB/BFE-konform)</li>
+    </ul></div>
+  <div class="card"><h3 style="margin:0 0 6px">Empfehlung</h3>
+    <ul style="font-size:14px;padding-left:18px;margin:0">
+      <li>Prototyp als <b>Planungsschicht</b> vor der Hardwarewahl positionieren, komplementär zu Liebherr, Atlas Copco und Co.</li>
+      <li>Validierung mit Mess- und Telemetriedaten (Enflate, Hersteller) aus Wankdorf</li>
+      <li>Schnittstellen zu Baulogistik-Software (z.B. Amberg Loglay) prüfen</li>
+      <li>Innosuisse-Perspektive: über ein klassisches EMS hinausgehen: Bauprozess + Logistik + Energie + KI</li>
+    </ul></div>
+</div>
+
+<h2><span class="n">07</span>Quellen</h2>
+<ol class="src">
+<li>Liebherr Energy Planner. <a href="https://www.liebherr.com/en-int/components/solutions/energy-planner-8869871">liebherr.com/…/energy-planner</a>; Energy Solutions <a href="https://www.liebherr.com/en-int/components/solutions/energy-solutions-8791490">liebherr.com/…/energy-solutions</a></li>
+<li>Liebherr – Energy storage and energy planning for construction sites. <a href="https://www.liebherr.com/en-de/n/energy-storage-and-energy-planning-for-construction-sites-131456-3704916">liebherr.com</a></li>
+<li>Liebherr Liduro Power Port. <a href="https://www.liebherr.com/en-nl/components/solutions/energy-storage/liduro-power-port-5825193">liebherr.com</a>; STRABAG-Projekt bei Zürich <a href="https://www.liebherr.com/de-at/n/mobiler-energiespeicher-von-liebherr-sichert-stromversorgung-fuer-strabag-infrastrukturprojekt-260608-4445452">liebherr.com</a></li>
+<li>Atlas Copco Energiespeicher ZBC / ECO Controller. <a href="https://www.atlascopco.com/de-ch/construction-equipment/energy-storage-new-launch">atlascopco.com</a>; <a href="https://www.atlascopco.com/de-de/construction-equipment/products/energy-storage-systems/eco-energy-controller-optimizer">ECO Controller</a>; Fallstudie Oslo <a href="https://www.atlascopco.com/en-uk/construction-equipment/resources/customer-stories/zbc-energy-storage-system-to-run-zero-emission-construction-site-in-norway">atlascopco.com</a></li>
+<li>Baublatt – Baustellenstrom (Wacker Neuson Charging Box, Mecalac Powerpack, Robert Aebi, Aggeler). <a href="https://www.baublatt.ch/file/1759/BB_2306_Baustellenstrom_0001.pdf">baublatt.ch</a></li>
+<li>Bredenoord Battery Box / Alfen. <a href="https://alfen.com/en/news/alfen-supplies-mobile-battery-storage-to-accelerate-bredenoord-s-path-to-sustainability">alfen.com</a></li>
+<li>EnBW mobile Batteriespeicher. <a href="https://www.enbw.com/unternehmen/konzern/energieerzeugung/speicherung/mobile-batteriespeicher">enbw.com</a></li>
+<li>ABB Systemlösungen Ladeinfrastruktur. <a href="https://new.abb.com/ev-charging/de-ch/produkte/systemloesungen-fuer-ladeinfrastruktur">abb.com</a></li>
+<li>Cablex Smart Energy. <a href="https://www.cablex.ch/en/offer/smart-energy/ladeinfrastruktur/costruzione-infrastruttura-di-ricarica">cablex.ch</a></li>
+<li>CleverTrailer – Mobile Solarenergie. <a href="https://www.pv-magazine.de/unternehmensmeldungen/mobile-energie-mobile-solarenergie/">pv-magazine.de</a></li>
+<li>EMS-Vergleich Schweiz. <a href="https://www.ems-vergleich.ch/de/utilities">ems-vergleich.ch</a></li>
+<li>maxE Factsheet. <a href="https://www.klimafonds.gv.at/wp-content/uploads/2024/09/FactSheet-Projekt-maxE.pdf">klimafonds.gv.at</a>; FFG <a href="https://projekte.ffg.at/projekt/4334894">projekte.ffg.at</a></li>
+<li>ForBat@Bau (TUM). <a href="https://www.mos.ed.tum.de/en/ftm/main-research/electric-powertain/forbatbau-holistic-planning-and-execution-of-construction-projects-using-battery-powered-machinery/">tum.de</a>; electrive <a href="https://www.electrive.net/2026/06/09/breites-buendnis-forscht-an-emissionsfreien-baustellen/">electrive.net</a></li>
+<li>Volta Via. <a href="https://www.electrive.com/2026/10/29/volta-via-examines-electrification-of-road-construction-sites/">electrive.com</a></li>
+<li>Smart charging … The Hague (EVS38). <a href="https://research.hva.nl/en/publications/smart-charging-of-battery-electric-construction-machinery-at-cons/">research.hva.nl</a></li>
+<li>ICAE 2025 – Electrified construction machinery in district grids. <a href="https://www.energy-proceedings.org/impact-of-electrified-construction-machinery-integration-on-distribution-grids-during-new-district-construction-and-improvements-via-renewable-based-smart-charging/">energy-proceedings.org</a></li>
+<li>MDPI WEVJ 17(2):62. <a href="https://www.mdpi.com/2032-6653/17/2/62">mdpi.com</a></li>
+<li>Chalmers ODR – Abschlussarbeiten. <a href="https://odr.chalmers.se/bitstreams/07b6791c-ea51-4156-9944-5c5d9fccdadc/download">odr.chalmers.se</a></li>
+<li>Smart charging of electric construction machinery for linear infrastructure (Digital Twin). <a href="https://www.researchgate.net/publication/413612571_Smart_charging_of_electric_construction_machinery_for_linear_infrastructure_A_digital_twin-enabled_framework">researchgate.net</a></li>
+<li>BKK / Bergen Energy Lab (2021). <a href="https://www.uib.no/sites/w3.uib.no/files/attachments/bergen_energy_lab_bkk_electrification_of_construction_sites_28.09.21.pdf">uib.no</a></li>
+<li>TU Wien – Appl (2023), Omann (2021). <a href="https://repositum.tuwien.at/bitstream/20.500.12708/190551/1/Appl%20Christoph%20-%202023%20-%20Reduktionspotential%20von%20Baustromverbrauch%20unter...pdf">repositum.tuwien.at</a></li>
+<li>Suncar / BFE. <a href="https://pubdb.bfe.admin.ch/de/publication/download/12642">pubdb.bfe.admin.ch</a></li>
+<li>HSLU (2026) Praxisbericht; EBP (2025) Netto-Null Baumaschinen (lokale Dokumente).</li>
+</ol>
+<p style="color:var(--muted);font-size:13px;margin-top:24px">Methode: Desk-Research mit Websuche (Hersteller, Fachpresse, Förderdatenbanken FFG/BFE/DBU, Publikationsserver) und Auswertung der lokalen Projektdokumente, Stand November 2026. Funktionsbewertung nach öffentlich verfügbaren Informationen; Herstellerangaben nicht unabhängig geprüft. · <a href="Methodik.html" style="color:var(--accent)">Methodik</a> · <a href="Produkt.html" style="color:var(--accent)">Produkt</a></p>
+</div>
+</body>
+</html>

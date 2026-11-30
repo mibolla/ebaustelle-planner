@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Baustellen-Planer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e7c66'/><path d='M18 4 8 18h7l-2 10 11-15h-7z' fill='white'/></svg>">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <a class="brand-link js-home" id="brandLink" href="/" title="Zur Startseite">
+      <div class="logo"><svg viewBox="0 0 24 24"><path d="M13.5 2 4 14h6.5L9 22l11-13h-7z"/></svg></div>
+    </a>
+    <div class="brand-text">
+      <a class="title js-home" href="/" title="Zur Startseite">E-Baustellen-Planer</a>
+      <div class="ctx" id="ctx">
+        <button class="ctx-btn" id="ctxBtn" aria-haspopup="dialog" aria-expanded="false" title="Projekt, Szenario und Bauphase anzeigen und bearbeiten">
+          <span class="proj-name" id="projName">Wankdorf City Neubau, Losinger Marazzi</span>
+          <span class="ctx-sep">·</span><span id="scenSub">Aktuelle Konfiguration</span>
+          <span class="ctx-sep">·</span><span id="phaseSub">Tiefbau – Aushub</span>
+          <svg class="ctx-pen" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-4-4L4 16zM13.5 6.5l4 4"/></svg>
+        </button>
+        <div class="ctx-pop" id="ctxPop" role="dialog" aria-label="Projekt, Szenario, Bauphase">
+          <div class="proj-box">
+            <label><span>Projekt</span><input id="inProject" type="text" maxlength="80" spellcheck="false"></label>
+            <label><span>Szenario</span><input id="inScenario" type="text" maxlength="60" spellcheck="false" placeholder="Aktuelle Konfiguration"></label>
+          </div>
+          <div class="phase-sel" id="phaseSel"></div>
+          <p class="ctx-hint">Namen erscheinen im Bericht und beim Speichern. Nur «Tiefbau – Aushub» ist berechnet.</p>
+        </div>
+      </div>
+    </div>
+    <button class="home-btn" id="btnHome" title="Gesamtkonfiguration anzeigen (wie im Bericht)">
+      <svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>Übersicht</span>
+    </button>
+  </div>
+  <div class="top-actions">
+    <label class="preset-select">
+      <span class="sr-only">Vorlage</span>
+      <select id="presetSelect"></select>
+    </label>
+    <button class="btn ghost icon-btn" id="btnReset" title="Alle Parameter auf Standardwerte zurücksetzen" aria-label="Zurücksetzen">↺</button>
+    <button class="btn" id="btnSave" title="Szenario speichern">Speichern</button>
+    <div class="menu">
+      <button class="btn ghost" id="btnMore">Export ▾</button>
+      <div class="menu-pop" id="menuPop">
+        <button data-act="json">Parameter als JSON</button>
+        <button data-act="import">Parameter importieren…</button>
+        <button data-act="csv">Lastgang 15 min als CSV</button>
+        <button data-act="rep-html">Konfigurationsbericht (HTML)</button>
+        <button data-act="rep-pdf">Konfigurationsbericht (PDF)</button>
+        <button data-act="print">Aktuelle Ansicht drucken</button>
+        <hr>
+        <a href="/docs/Anleitung.html" download="E-Baustellen-Planer_Anleitung.html">Kurzanleitung (HTML) ↓</a>
+        <a href="/docs/Methodik.html" target="_blank">Methodik &amp; Daten ↗</a>
+        <a href="/docs/Produkt.html" target="_blank">Produktbeschreibung ↗</a>
+        <a href="/docs/Marktrecherche.html" target="_blank">Marktrecherche ↗</a>
+      </div>
+    </div>
+    <input type="file" id="fileImport" accept=".json" hidden>
+    <a class="btn ghost help-btn" href="/docs/Anleitung.html" download="E-Baustellen-Planer_Anleitung.html" title="Kurzanleitung herunterladen (HTML)">? Anleitung</a>
+    <div class="busy" id="busy" title="Berechnung läuft"><span></span></div>
+    <a class="org-logo" href="https://www.hslu.ch" target="_blank" rel="noopener" title="Hochschule Luzern">
+      <img src="/static/img/hslu.png" alt="HSLU Hochschule Luzern" width="144" height="22">
+    </a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="panel" id="panel">
+    <nav class="group-tabs" id="groupTabs"></nav>
+    <div class="group-head" id="groupHead"></div>
+    <div class="params" id="params"></div>
+  </aside>
+
+  <div class="resizer" id="resizer" role="separator" aria-orientation="vertical" aria-label="Breite der Seitenleiste" tabindex="0"
+       title="Ziehen, um die Breite anzupassen · Doppelklick: zurücksetzen"></div>
+
+  <main class="main">
+    <div class="phase-banner" id="phaseBanner" hidden></div>
+    <section class="status" id="status"></section>
+    <section class="kpis" id="kpis"></section>
+
+    <div class="results-head">
+      <div class="rh-label">Ergebnisse</div>
+      <nav class="tabs" id="tabs">
+      <button data-tab="konfig" class=""><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>Konfiguration</span></button>
+      <button data-tab="profil" class="active"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l3-4 3 3 5-7"/></svg><span>Tagesprofil</span></button>
+      <button data-tab="projekt" class=""><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg><span>Projektverlauf</span></button>
+      <button data-tab="logistik" class=""><svg viewBox="0 0 24 24"><path d="M2 7h11v9H2zM13 10h4l4 4v2h-8M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><span>Logistik</span></button>
+      <button data-tab="kosten" class=""><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M7 9v6M17 9v6"/></svg><span>Kosten</span></button>
+      <button data-tab="co2" class=""><svg viewBox="0 0 24 24"><path d="M5 19c8 0 14-6 14-14C11 5 5 11 5 19zM5 19l7-7"/></svg><span>CO₂</span></button>
+      <button data-tab="dim" class=""><svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span>Dimensionierung</span></button>
+      <button data-tab="szen" class=""><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M6.5 9v6M17.5 12v3"/></svg><span>Szenarien</span></button>
+      <button data-tab="annahmen" class=""><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 12l2 2 4-4M9 17h6"/></svg><span>Annahmen &amp; Normen</span></button>
+      </nav>
+      <p class="tab-desc" id="tabDesc"></p>
+    </div>
+
+    <section class="tab" id="tab-konfig" hidden>
+      <div class="ov-load" id="ovLoad"><span></span> Konfiguration wird aufbereitet…</div>
+      <iframe id="ovFrame" title="Gesamtkonfiguration" scrolling="no"></iframe>
+    </section>
+
+    <section class="tab" id="tab-profil">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Lastgang 15 min</h3>
+            <p class="muted" id="dayInfo"></p>
+          </div>
+          <div class="day-ctrl">
+            <div class="seg" id="daySeg">
+              <button data-day="typ" class="active">Typischer Tag</button>
+              <button data-day="max">Spitzentag</button>
+              <button data-day="sel">Tag wählen</button>
+            </div>
+            <input type="range" id="daySlider" min="0" max="41" value="0" hidden>
+          </div>
+        </div>
+        <div class="profil-grid">
+          <div>
+            <div class="chart-wrap day"><canvas id="chDay"></canvas></div>
+            <div class="legend-note">Flächen: Verbrauch auf der Baustelle (gestapelt). Linien: Versorgung. Gestrichelt: Anschlussgrenze (rot) und Steuerziel Lastmanagement (orange). Grau hinterlegt: Pausen.</div>
+          </div>
+          <aside class="day-side" id="dayTable"></aside>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3>Ladezustand</h3>
+          <div class="chart-wrap"><canvas id="chSoc"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Leistungsentnahme der Bagger aus der eigenen Batterie</h3>
+          <div class="chart-wrap"><canvas id="chZug"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-projekt" hidden>
+      <div class="card">
+        <h3>Energie pro Tag über die Bauzeit</h3>
+        <div class="chart-wrap"><canvas id="chProjekt"></canvas></div>
+        <div class="weather-strip" id="weatherStrip"></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3>Robustheit (Monte-Carlo)</h3>
+          <p class="muted" id="mcInfo"></p>
+          <div id="mcTable"></div>
+        </div>
+        <div class="card">
+          <h3>Verteilung Netzbezugsspitze / Aggregatverbrauch</h3>
+          <div class="chart-wrap"><canvas id="chMc"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-logistik" hidden>
+      <div class="grid2">
+        <div class="card">
+          <h3>LKW-Umlauf</h3>
+          <div id="umlauf"></div>
+          <div class="chart-wrap short"><canvas id="chUmlauf"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Durchsatz und Engpass</h3>
+          <div class="chart-wrap short"><canvas id="chKap"></canvas></div>
+          <div id="engpass"></div>
+        </div>
+      </div>
+      <div class="card" id="logTable"></div>
+    </section>
+
+    <section class="tab" id="tab-kosten" hidden>
+      <div class="grid2">
+        <div class="card">
+          <h3>Kostenstruktur vs. Diesel-Referenz</h3>
+          <div class="chart-wrap"><canvas id="chKosten"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Energie- &amp; Infrastrukturkosten (ohne Transport/Maschinen)</h3>
+          <div class="chart-wrap"><canvas id="chKostenEnergie"></canvas></div>
+        </div>
+      </div>
+      <div class="card" id="kostenTable"></div>
+    </section>
+
+    <section class="tab" id="tab-co2" hidden>
+      <div class="grid2">
+        <div class="card">
+          <h3>Emissionen nach Quelle</h3>
+          <div class="chart-wrap"><canvas id="chCo2"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Methode (aktuelle Faktoren)</h3>
+          <div id="co2Method"></div>
+        </div>
+      </div>
+      <div class="card" id="co2Quick"></div>
+    </section>
+
+    <section class="tab" id="tab-dim" hidden>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Dimensionierung Speicher &amp; Netzanschluss</h3>
+            <p class="muted">Für jede Speichergrösse (C-Rate 0.5) wird der kleinste zulässige Anschluss gesucht und die Projektkosten berechnet. Rechenzeit ca. 10–20 s.</p>
+          </div>
+          <button class="btn" id="btnSweep">Berechnen</button>
+        </div>
+        <div id="sweepOut" class="muted">Noch nicht berechnet.</div>
+        <div class="grid2">
+          <div class="chart-wrap"><canvas id="chSweep"></canvas></div>
+          <div class="chart-wrap"><canvas id="chSweepA"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-szen" hidden>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Szenarien vergleichen</h3>
+            <p class="muted">Gespeicherte Szenarien auswählen oder alle Vorlagen auf einmal berechnen.</p>
+          </div>
+          <div class="row-gap">
+            <button class="btn ghost" id="btnCmpPresets">Alle Vorlagen vergleichen</button>
+            <button class="btn" id="btnCmp">Auswahl vergleichen</button>
+          </div>
+        </div>
+        <div id="scenList"></div>
+      </div>
+      <div class="scen-chips" id="cmpChips" hidden></div>
+      <div class="grid2 cmp-pair">
+        <div class="card" id="cmpCostCard" hidden>
+          <h3>Kosten <span class="muted small">kCHF</span></h3>
+          <p class="muted small" id="cmpCostMsg"></p>
+          <div class="chart-wrap" id="cmpCostWrap"><canvas id="chCmpStack"></canvas></div>
+        </div>
+        <div class="card" id="cmpCo2Card" hidden>
+          <h3>CO₂ <span class="muted small">t CO₂e</span></h3>
+          <p class="muted small" id="cmpCo2Msg"></p>
+          <div class="chart-wrap" id="cmpCo2Wrap"><canvas id="cmpCo2Chart"></canvas></div>
+        </div>
+      </div>
+      <div class="card" id="cmpNetCard" hidden>
+        <div class="card-head"><div><h3>Netzanschluss und Netzbezugsspitze</h3><p class="muted" id="cmpNetMsg"></p></div></div>
+        <div class="cost-split">
+          <div class="chart-wrap" id="cmpNetWrap"><canvas id="cmpNetChart"></canvas></div>
+          <div class="cost-side" id="cmpNetSide"></div>
+        </div>
+      </div>
+      <div class="card" id="cmpTable"></div>
+    </section>
+
+    <section class="tab" id="tab-annahmen" hidden>
+      <div class="card">
+        <h3>Normen- und Plausibilitätsprüfung</h3>
+        <div id="compliance"></div>
+        <p class="muted small">Automatische Plausibilitätsprüfung auf Basis von ArG, LMV, BAFU-Baulärm-Richtlinie und SVG/VRV. Ersetzt keine rechtliche Prüfung. Elektrische Installation: NIN 2025 (SN 411000) Kap. 7.04 Baustellen, Baustromverteiler nach SN EN 61439-4, Anschlussgesuch beim Verteilnetzbetreiber (ewb).</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Alle Annahmen</h3><span class="muted small">● = vom Standard abweichend</span></div>
+        <div id="assumptions"></div>
+      </div>
+    </section>
+      <footer class="footer" id="footer">
+      <a class="org-small" href="https://www.hslu.ch" target="_blank" rel="noopener" title="Hochschule Luzern"><img src="/static/img/hslu.png" alt="HSLU Hochschule Luzern" width="118" height="18"></a>
+      <p><b>E-Baustellen-Planer</b> · Energie, Flotte, Kosten und CO₂ für elektrische Baustellen · Hochschule Luzern</p>
+      <p class="footer-src">Daten: synthetisch und repräsentativ · Quellen: HSLU-Praxisbericht 2026, BFE, BAZG, ewb, Herstellerangaben ·
+        <a href="/docs/Methodik.html" target="_blank">Methodik und Quellen</a> · <a href="/docs/Marktrecherche.html" target="_blank">Marktrecherche</a> · Prototyp, Stand 30.11.2026</p>
+    </footer>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/static/vendor/chart.umd.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

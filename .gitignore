@@ -1,0 +1,10 @@
+# Projektunterlagen (nicht öffentlich)
+material/
+# lokale Szenarien, Build-Ausgaben, Systemdateien
+scenarios/*.json
+site/
+__pycache__/
+*.pyc
+.DS_Store
+~$*
+node_modules/

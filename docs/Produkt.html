@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Baustellen-Planer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f8;--surface:#fff;--s2:#f8fafb;--line:#e3e8ee;--text:#0f1b2a;--muted:#5d6b7c;--accent:#0e7c66;--accent-soft:#e3f4ef;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1218;--surface:#151c24;--s2:#1a232d;--line:#26313d;--text:#e6edf3;--muted:#93a1b0;--accent:#2bb894;--accent-soft:#123a31;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1218;--surface:#151c24;--s2:#1a232d;--line:#26313d;--text:#e6edf3;--muted:#93a1b0;--accent:#2bb894;--accent-soft:#123a31;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 60px}
+header.hero{background:radial-gradient(1200px 400px at 80% -10%,#12a385 0,transparent 60%),linear-gradient(135deg,#0b5c4c,#0f1b2a);color:#fff;padding:56px 20px 0}
+header.hero .in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:end}
+@media(max-width:900px){header.hero .in{grid-template-columns:1fr}}
+.eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:12px;opacity:.85;font-weight:600}
+h1{font-size:44px;line-height:1.08;margin:10px 0 14px;letter-spacing:-.03em}.lead{font-size:18px;opacity:.92;margin:0 0 22px}
+.cta{display:inline-block;background:#fff;color:#0b5c4c;font-weight:600;padding:10px 18px;border-radius:10px;text-decoration:none;margin-right:8px;margin-bottom:36px}
+.cta.o{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.hero img{width:100%;border-radius:14px 14px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.35);display:block}
+h2{font-size:28px;margin:56px 0 8px;letter-spacing:-.02em}p.sub{color:var(--muted);margin:0 0 18px;font-size:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr}h1{font-size:32px}}
+.ic{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;margin-bottom:10px}
+.ic svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:14px}
+.num{font-size:34px;font-weight:700;letter-spacing:-.02em;color:var(--accent);line-height:1.1}.lbl{font-size:13px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+@media(max-width:860px){.flow{grid-template-columns:1fr}}
+.flow .st{position:relative;padding:20px;border:1px solid var(--line);background:var(--surface)}
+.flow .st:first-child{border-radius:14px 0 0 14px}.flow .st:last-child{border-radius:0 14px 14px 0}
+.flow .st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;margin-bottom:8px}
+.flow h4{margin:0 0 4px}.flow p{margin:0;font-size:14px;color:var(--muted)}
+.shot{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+figure{margin:0}figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--muted);font-weight:500;border-bottom:1px solid var(--line);padding:8px;font-size:12.5px}
+td{border-bottom:1px solid var(--line);padding:8px;font-variant-numeric:tabular-nums}td.r,th.r{text-align:right}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.ok{background:#e6f6ec;color:#067647}.bad{background:#fdecea;color:#b42318}
+.quote{font-size:19px;line-height:1.5;border-left:3px solid var(--accent);padding:6px 0 6px 18px;margin:20px 0;color:var(--text)}
+.quote span{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+code{background:var(--s2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
+.groups{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.groups span{background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div>
+    <div class="eyebrow">Prototyp für Losinger Marazzi · Wankdorf WA7</div>
+    <h1>E-Baustellen-Planer</h1>
+    <p class="lead">Das Planungstool für die Energieversorgung elektrifizierter Baustellen (Prototyp: Tiefbau – Aushub). Vom Bauprogramm zum 15-Minuten-Lastprofil, zur Anschluss- und Speicherempfehlung und zu Kosten und CO₂. In Minuten statt Wochen, und herstellerneutral.</p>
+    <a class="cta" href="http://127.0.0.1:8050/">Tool öffnen</a><a class="cta o" href="Methodik.html">Methodik</a><a class="cta o" href="Marktrecherche.html">Marktrecherche</a>
+  </div>
+  <img src="img/tool_konfig.png" alt="Screenshot des E-Baustellen-Planers">
+</div></header>
+
+<div class="wrap">
+
+<h2>Das Problem</h2>
+<p class="sub">Beim Wechsel von Diesel auf Strom wird die Energieversorgung zur Planungsaufgabe. Heute wird sie meist pauschal überdimensioniert.</p>
+<div class="grid g3">
+  <div class="card"><div class="num">250 A</div><div class="lbl">bestellt in Basel, obwohl ein 63-A-Bauanschluss gereicht hätte (HSLU-Pilot)</div></div>
+  <div class="card"><div class="num">CHF 80k</div><div class="lbl">für eine Schnellladestation der 20-t-Klasse. Die Ladestrategie entscheidet über Anschluss und Kosten</div></div>
+  <div class="card"><div class="num">&gt; 90 %</div><div class="lbl">der Restemissionen einer E-Aushubbaustelle stammen aus dem Diesel-Abtransport (Wankdorf-Simulation)</div></div>
+</div>
+<p class="quote">«Der Ladebedarf einer E-Baustelle ist kein Einzelwert, sondern ein Profil, das aus Maschinenmix, Einsatzintensität und Bauablauf entsteht.»<span>HSLU, Elektrifizierung städtischer Baustellen (2026)</span></p>
+
+<h2>Die Lösung</h2>
+<p class="sub">Ein digitaler Zwilling der Baustelle als Energy Hub: Bauprozess, Logistik und Energiesystem in einem Modell.</p>
+<div class="grid g4">
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></div><h3>Lastprofil 15 min</h3><p>Typischer Tag, Spitzentag und jeder Tag der Bauzeit, mit Arbeitszeit- und Pausenregeln nach ArG, LMV und Baulärm-Richtlinie.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Netzanschluss</h3><p>Minimale Netzbezugsspitze mit Lastmanagement und die passende Anschlussstufe von 63 bis 630 A.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2M7 10v4M11 10v4"/></svg></div><h3>Speicher &amp; PV</h3><p>Peak Shaving mit Batteriespeicher, mobile PV und der Extremfall Off-Grid mit HVO-Aggregat.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 7h11v9H2zM13 10h4l4 4v2h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>Flotte &amp; Logistik</h3><p>Bagger und LKW einzeln aus einem Katalog (elektrisch und Diesel, gemischt möglich), Umlauf, Zufahrten und Warteplätze.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div><h3>Kosten</h3><p>Energie, Leistungspreis, Anschluss, Diesel, Maschinen, Maschinist, Antransport, LKW inkl. LSVA, Mieten oder Kauf, eigene Positionen.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 19c8 0 14-6 14-14C11 5 5 11 5 19zM5 19l7-7"/></svg></div><h3>CO₂-Rechner</h3><p>Transparente Methode (Well-to-Wheel), Faktoren und Systemgrenze direkt anpassbar, automatische Diesel-Referenz.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Robustheit</h3><p>Monte-Carlo über Wetter und Lastvariabilität: Wie sicher ist die Auslegung?</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div><h3>Übersicht &amp; Bericht</h3><p>Gesamtkonfiguration als klickbares Systembild, Szenarienvergleich und Export als HTML/PDF.</p></div>
+</div>
+
+<h2>So funktioniert es</h2>
+<div class="flow">
+  <div class="st"><h4>Projekt &amp; Baustelle</h4><p>Projekt- und Szenarioname, Bauphase, Volumen, Geometrie, Zufahrten, Bauzeit.</p></div>
+  <div class="st"><h4>Flotte &amp; Energie</h4><p>Bagger und LKW einzeln aus dem Katalog; Netz, EMS, PV, Batterie, Aggregat über Sub-Icons ein- und ausschalten.</p></div>
+  <div class="st"><h4>Konfiguration lesen</h4><p>Systembild der ganzen Baustelle; Klick auf ein Element öffnet links die Parameter, Auswahl links wird rechts orange markiert.</p></div>
+  <div class="st"><h4>Vergleichen &amp; exportieren</h4><p>Speicher-/Anschluss-Optimierung, Szenarienvergleich, Bericht als HTML oder PDF.</p></div>
+</div>
+<div class="card" style="margin-top:14px"><b>Parametergruppen</b><div class="groups"><span>Baustelle</span><span>Bauablauf</span><span>Bagger</span><span>Transport</span><span>Energie</span><span>Wetter</span><span>Kosten</span><span>CO₂</span></div>
+<p style="margin-top:10px">Jede Gruppe hat Sub-Icons mit aktuellem Wert (z.B. Energie: Netz · EMS · PV · Batterie · Aggregat). Jeder Parameter: Schieberegler oder Zahleneingabe, Info mit Quelle bzw. Annahme, Markierung bei Abweichung vom Standard, Zurücksetzen mit einem Klick.</p></div>
+<figure style="margin-top:14px"><img class="shot" src="img/tool_flotte.png" alt="Flotten-Editor"><figcaption>Flotte einzeln zusammenstellen: links Bagger aus dem Katalog mit anpassbaren Spezifikationen, rechts das Systembild mit hervorgehobenen Elementen.</figcaption></figure>
+
+<h2>Ergebnisse Wankdorf WA7</h2>
+<p class="sub">18'000 m³ Aushub · 6 Wochen · 2 × 25-t-Bagger · Abtransport 15 km · synthetische, repräsentative Daten.</p>
+<div class="grid g4">
+  <div class="card"><div class="num">63–125 A</div><div class="lbl">reichen für 2 E-Bagger mit Smart Charging (Spitze ≈ 38 kW statt 312 kW ungesteuert)</div></div>
+  <div class="card"><div class="num">≈ 230 kWh</div><div class="lbl">pro Bagger und Arbeitstag. Die LKW-Kette begrenzt die Auslastung auf ≈ 50 %</div></div>
+  <div class="card"><div class="num">11 LKW</div><div class="lbl">4-Achs-Kipper, 2'000 Fahrten, Umlauf 76 min</div></div>
+  <div class="card"><div class="num">−85 %</div><div class="lbl">CO₂ voll-elektrisch inkl. E-LKW (11.0 t statt 76 t) bei ≈ +5 % Kosten, auch dank LSVA-Befreiung</div></div>
+</div>
+<div class="card" style="margin-top:14px;overflow-x:auto">
+<table>
+<tr><th>Szenario</th><th class="r">Anschluss</th><th class="r">Netzspitze</th><th class="r">Speicher / PV</th><th class="r">Kosten</th><th class="r">CO₂</th><th class="r">vs. Diesel</th><th>Status</th></tr>
+<tr><td>Referenz Diesel</td><td class="r">63 A</td><td class="r">12 kW</td><td class="r">–</td><td class="r">CHF 562'000</td><td class="r">72.5 t</td><td class="r">–</td><td><span class="pill ok">machbar</span></td></tr>
+<tr class="hl"><td>E-Bagger + Netz (Smart Charging)</td><td class="r">125 A empf.</td><td class="r">38 kW</td><td class="r">–</td><td class="r">CHF 599'000</td><td class="r">60.6 t</td><td class="r">+6 % · −16 % CO₂</td><td><span class="pill ok">machbar</span></td></tr>
+<tr><td>E-Bagger ohne Lastmanagement</td><td class="r">630 A nötig</td><td class="r">312 kW</td><td class="r">–</td><td class="r">CHF 616'000</td><td class="r">60.6 t</td><td class="r">+9 % · −16 %</td><td><span class="pill bad">Überlast bei 400 A</span></td></tr>
+<tr><td>E-Bagger + PV + Speicher</td><td class="r">63 A empf.</td><td class="r">25 kW</td><td class="r">300 kWh / 60 kWp</td><td class="r">CHF 606'000</td><td class="r">60.6 t</td><td class="r">+8 % · −16 %</td><td><span class="pill ok">machbar</span></td></tr>
+<tr class="hl"><td>Voll-elektrisch inkl. E-LKW</td><td class="r">125 A</td><td class="r">38 kW</td><td class="r">–</td><td class="r">CHF 597'000</td><td class="r">11.0 t</td><td class="r">+5 % · −85 %</td><td><span class="pill ok">machbar</span></td></tr>
+<tr><td>Off-Grid (PV + Speicher + HVO)</td><td class="r">–</td><td class="r">0 kW</td><td class="r">800 kWh / 100 kWp</td><td class="r">CHF 625'000</td><td class="r">61.7 t</td><td class="r">+11 % · −15 %</td><td><span class="pill ok">machbar</span></td></tr>
+</table>
+<p style="font-size:13px;color:var(--muted);margin:10px 0 0">Kosten inkl. Transport mit LSVA (≈ 70 %), Bagger mit Maschinist und Antransport, Energie, Anschluss und Komponenten. Diesel 2.20 CHF/l. Alle Werte im Tool reproduzierbar über «Vorlage» → «Alle Vorlagen vergleichen».</p>
+</div>
+
+<h2>Einblicke</h2>
+<div class="grid g2">
+  <figure><img class="shot" src="img/tool_peak.png" alt="Peak Shaving"><figcaption>Peak Shaving: Speicher deckt die Ladespitzen der Bagger, Netzbezug bleibt flach.</figcaption></figure>
+  <figure><img class="shot" src="img/tool_konfig.png" alt="Konfiguration"><figcaption>Konfiguration: Systembild der Baustelle; Element anklicken öffnet links die Parameter.</figcaption></figure>
+  <figure><img class="shot" src="img/tool_cmp.png" alt="Szenarienvergleich"><figcaption>Szenarienvergleich: alle Varianten in einer Tabelle mit Kosten, CO₂ und Spitze.</figcaption></figure>
+  <figure><img class="shot" src="img/tool_kosten.png" alt="Kosten"><figcaption>Kosten: alle Positionen inkl. Maschinist, Antransport, LSVA und gefahrene km je LKW-Typ.</figcaption></figure>
+  <figure><img class="shot" src="img/tool_offgrid.png" alt="Off-Grid"><figcaption>Off-Grid: Energie pro Tag über die Bauzeit, Wetterabhängigkeit und Robustheit.</figcaption></figure>
+  <figure><img class="shot" src="img/tool_logistik.png" alt="Logistik"><figcaption>Logistik: LKW-Umlauf, Durchsatz und Engpass; Flotte links einzeln zusammengestellt.</figcaption></figure>
+</div>
+
+<h2>Nutzen für Losinger Marazzi</h2>
+<div class="grid g3">
+  <div class="card"><h3>Ausschreibung &amp; Offerte</h3><p>Energiekonzept als belastbare Grundlage: Anschlussgesuch an ewb, Bedarf an Ladeinfrastruktur, Speicher-Miete, Kosten- und CO₂-Ausweis für die Bauherrschaft.</p></div>
+  <div class="card"><h3>Risiko &amp; Robustheit</h3><p>Kein Stillstand wegen leerer Batterien, keine ausgelöste Sicherung. Die Auslegung wird über Wetter- und Lastszenarien geprüft.</p></div>
+  <div class="card"><h3>Nachhaltigkeit</h3><p>Transparente CO₂-Bilanz nach KBOB/BFE-Logik. Sie zeigt, wo der grösste Hebel liegt: beim Transport.</p></div>
+</div>
+
+<h2>Einordnung im Markt</h2>
+<p>Hersteller wie Liebherr (Energy Planner, Liduro Power Port) und Atlas Copco (ZBC mit ECO Controller) verbinden Planung bzw. Steuerung mit ihrer eigenen Hardware. Der E-Baustellen-Planer ist <b>herstellerneutral</b> und bezieht als einziges Tool <b>Baulogistik, Arbeitszeitregeln und Robustheit</b> ein. Er liefert die Planungsgrundlage, bevor Hardware gemietet oder gekauft wird. Details: <a href="Marktrecherche.html" style="color:var(--accent)">Marktrecherche</a>.</p>
+
+<h2>Technik &amp; Betrieb</h2>
+<div class="grid g2">
+  <div class="card"><h3>Architektur</h3><p>Python-Backend (Flask, NumPy) mit Simulationskern <code>model.py</code> und Parameterschema <code>params.py</code>. Web-Oberfläche (HTML/JS, Chart.js) läuft lokal im Browser; Bericht als eigenständiges HTML oder PDF (<code>report.py</code>). Szenarien als JSON im Ordner <code>scenarios/</code>.</p></div>
+  <div class="card"><h3>Start</h3><p><code>./start.sh</code> oder <code>python3 app/backend/server.py</code> → <code>http://127.0.0.1:8050</code>. Rechenzeit ≈ 1.5 s pro Szenario inkl. 30 Monte-Carlo-Läufen.</p></div>
+</div>
+
+<h2>Roadmap</h2>
+<div class="grid g4">
+  <div class="card"><h3>Validieren</h3><p>Telemetrie E-Bagger und Lastgangmessung Wankdorf einspielen, Parameter kalibrieren.</p></div>
+  <div class="card"><h3>Bauphasen</h3><p>Weitere Phasen (Spezialtiefbau, Rohbau mit Kran, Ausbau) als aufeinanderfolgende Profile.</p></div>
+  <div class="card"><h3>Daten</h3><p>Meteo-/PVGIS-Daten, ewb-Tarife per Schnittstelle, Maschinenbibliothek erweitern.</p></div>
+  <div class="card"><h3>Betrieb</h3><p>Vom Planungs- zum Betriebstool: Live-Daten, Ladeplanung für den nächsten Tag, Anbindung an Baulogistik-Software.</p></div>
+</div>
+<p style="color:var(--muted);font-size:13px;margin-top:30px">Prototyp · Stand 30. November 2026 · Alle Daten synthetisch und repräsentativ; Annahmen im Tool unter «Annahmen &amp; Normen» und in der <a href="Methodik.html" style="color:var(--accent)">Methodik</a> dokumentiert.</p>
+</div>
+</body>
+</html>
