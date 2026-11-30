@@ -545,9 +545,9 @@ DIESEL_LKW = [{"typ": "kipper4_diesel", "anzahl": 11}]
 PRESET_SCENARIOS = {
     "diesel_ref": {"short": "Diesel-Ref.", "name": "Referenz Diesel", "desc": "2 Diesel-Bagger, Diesel-LKW, kleiner Bauanschluss",
                    "p": {"bagger_flotte": [{"typ": "liebherr_r924", "anzahl": 2}], "lkw_flotte": DIESEL_LKW, "anschluss_a": 63}},
-    "e_netz": {"short": "E · Netz LM", "name": "E-Bagger + Netz (Smart Charging)", "desc": "2 E-Bagger, Laden am Netz mit Lastmanagement, Diesel-LKW",
+    "e_netz": {"short": "E · Netz EMS", "name": "E-Bagger + Netz (Smart Charging)", "desc": "2 E-Bagger, Laden am Netz mit Lastmanagement, Diesel-LKW",
                "p": {"lkw_flotte": DIESEL_LKW, "anschluss_a": 250}},
-    "e_ohne_lm": {"short": "E · ohne LM", "name": "E-Bagger ohne Lastmanagement", "desc": "Ungesteuertes Laden, Anschluss 400 A",
+    "e_ohne_lm": {"short": "E · ohne EMS", "name": "E-Bagger ohne Lastmanagement", "desc": "Ungesteuertes Laden, Anschluss 400 A",
                   "p": {"lkw_flotte": DIESEL_LKW, "lademanagement": False, "anschluss_a": 400}},
     "e_pv_bess": {"short": "E · PV + Speicher", "name": "E-Bagger + PV + Speicher (Peak Shaving)", "desc": "Kleiner Anschluss 125 A mit 60 kWp PV und 300 kWh Speicher",
                   "p": {"lkw_flotte": DIESEL_LKW, "anschluss_a": 125, "pv_kwp": 60, "bess_kwh": 300, "bess_kw": 150}},

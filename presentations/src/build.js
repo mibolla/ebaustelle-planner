@@ -25,7 +25,7 @@ const THEME = {
 };
 const HEX = THEME.colors;
 const SHORT = {
-  diesel_ref: "Diesel-Referenz", e_netz: "E-Bagger + Netz (LM)", e_ohne_lm: "E-Bagger ohne LM",
+  diesel_ref: "Diesel-Referenz", e_netz: "E-Bagger + Netz (EMS)", e_ohne_lm: "E-Bagger ohne EMS",
   e_pv_bess: "E + PV + Speicher", e_klein: "E 282 kWh + Speicher", voll_e: "Voll-elektrisch",
   voll_e_zwl: "Voll-el. + Zwischenladen", offgrid: "Off-Grid",
 };
@@ -414,7 +414,7 @@ async function buildDetail() {
 
   s = content("Methodik", "Parameter: Hauptwerte sichtbar, Annahmen mit Standard");
   const grp = [["FaHelmetSafety", "Baustelle", "Volumen, L×B×T, Zufahrten, Warteplätze"], ["FaClock", "Bauablauf", "Bauzeit, Arbeitszeit, Pausen"], ["FaTractor", "Bagger", "Anzahl, Antrieb, Modell, Batterie"],
-    ["FaTruck", "Transport", "Anteil E-LKW, Nutzlast, Distanz"], ["FaBolt", "Energie", "Anschluss, LM, PV, Speicher, Aggregat"], ["FaSun", "Wetter", "Saison, Anteile sonnig/Regen"],
+    ["FaTruck", "Transport", "Anteil E-LKW, Nutzlast, Distanz"], ["FaBolt", "Energie", "Anschluss, EMS, PV, Speicher, Aggregat"], ["FaSun", "Wetter", "Saison, Anteile sonnig/Regen"],
     ["FaCoins", "Kosten", "Tarife, Mieten, Kauf, eigene Positionen"], ["FaLeaf", "CO₂", "Strommix, Diesel TtW/WtT, Systemgrenze"]];
   for (let i = 0; i < 8; i++) {
     const x = 0.6 + (i % 4) * 3.1, y = 1.6 + Math.floor(i / 4) * 1.75;
