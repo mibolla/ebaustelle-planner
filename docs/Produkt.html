@@ -49,7 +49,7 @@ code{background:var(--s2);border:1px solid var(--line);border-radius:6px;padding
 <body>
 <header class="hero"><div class="in">
   <div>
-    <div class="eyebrow">Prototyp für Losinger Marazzi · Wankdorf WA7</div>
+    <div class="eyebrow">Prototyp · Beispiel «Bsp. Wankdorf»</div>
     <h1>E-Baustellen-Planer</h1>
     <p class="lead">Das Planungstool für die Energieversorgung elektrifizierter Baustellen (Prototyp: Tiefbau – Aushub). Vom Bauprogramm zum 15-Minuten-Lastprofil, zur Anschluss- und Speicherempfehlung und zu Kosten und CO₂. In Minuten statt Wochen, und herstellerneutral.</p>
     <a class="cta" href="http://127.0.0.1:8050/">Tool öffnen</a><a class="cta o" href="Methodik.html">Methodik</a><a class="cta o" href="Marktrecherche.html">Marktrecherche</a>
@@ -92,25 +92,25 @@ code{background:var(--s2);border:1px solid var(--line);border-radius:6px;padding
 <p style="margin-top:10px">Jede Gruppe hat Sub-Icons mit aktuellem Wert (z.B. Energie: Netz · EMS · PV · Batterie · Aggregat). Jeder Parameter: Schieberegler oder Zahleneingabe, Info mit Quelle bzw. Annahme, Markierung bei Abweichung vom Standard, Zurücksetzen mit einem Klick.</p></div>
 <figure style="margin-top:14px"><img class="shot" src="img/tool_flotte.png" alt="Flotten-Editor"><figcaption>Flotte einzeln zusammenstellen: links Bagger aus dem Katalog mit anpassbaren Spezifikationen, rechts das Systembild mit hervorgehobenen Elementen.</figcaption></figure>
 
-<h2>Ergebnisse Wankdorf WA7</h2>
+<h2>Ergebnisse Bsp. Wankdorf</h2>
 <p class="sub">18'000 m³ Aushub · 6 Wochen · 2 × 25-t-Bagger · Abtransport 15 km · synthetische, repräsentative Daten.</p>
 <div class="grid g4">
   <div class="card"><div class="num">63–125 A</div><div class="lbl">reichen für 2 E-Bagger mit Smart Charging (Spitze ≈ 38 kW statt 312 kW ungesteuert)</div></div>
   <div class="card"><div class="num">≈ 230 kWh</div><div class="lbl">pro Bagger und Arbeitstag. Die LKW-Kette begrenzt die Auslastung auf ≈ 50 %</div></div>
   <div class="card"><div class="num">11 LKW</div><div class="lbl">4-Achs-Kipper, 2'000 Fahrten, Umlauf 76 min</div></div>
-  <div class="card"><div class="num">−85 %</div><div class="lbl">CO₂ voll-elektrisch inkl. E-LKW (11.0 t statt 76 t) bei ≈ +5 % Kosten, auch dank LSVA-Befreiung</div></div>
+  <div class="card"><div class="num">−97 %</div><div class="lbl">CO₂ voll-elektrisch inkl. E-LKW (2.0 t statt 75.5 t) bei +5.5 % Kosten: 421 CHF pro vermiedene Tonne CO₂</div></div>
 </div>
 <div class="card" style="margin-top:14px;overflow-x:auto">
 <table>
 <tr><th>Szenario</th><th class="r">Anschluss</th><th class="r">Netzspitze</th><th class="r">Speicher / PV</th><th class="r">Kosten</th><th class="r">CO₂</th><th class="r">vs. Diesel</th><th>Status</th></tr>
-<tr><td>Referenz Diesel</td><td class="r">63 A</td><td class="r">12 kW</td><td class="r">–</td><td class="r">CHF 562'000</td><td class="r">72.5 t</td><td class="r">–</td><td><span class="pill ok">machbar</span></td></tr>
-<tr class="hl"><td>E-Bagger + Netz (Smart Charging)</td><td class="r">125 A empf.</td><td class="r">38 kW</td><td class="r">–</td><td class="r">CHF 599'000</td><td class="r">60.6 t</td><td class="r">+6 % · −16 % CO₂</td><td><span class="pill ok">machbar</span></td></tr>
-<tr><td>E-Bagger ohne Lastmanagement</td><td class="r">630 A nötig</td><td class="r">312 kW</td><td class="r">–</td><td class="r">CHF 616'000</td><td class="r">60.6 t</td><td class="r">+9 % · −16 %</td><td><span class="pill bad">Überlast bei 400 A</span></td></tr>
-<tr><td>E-Bagger + PV + Speicher</td><td class="r">63 A empf.</td><td class="r">25 kW</td><td class="r">300 kWh / 60 kWp</td><td class="r">CHF 606'000</td><td class="r">60.6 t</td><td class="r">+8 % · −16 %</td><td><span class="pill ok">machbar</span></td></tr>
-<tr class="hl"><td>Voll-elektrisch inkl. E-LKW</td><td class="r">125 A</td><td class="r">38 kW</td><td class="r">–</td><td class="r">CHF 597'000</td><td class="r">11.0 t</td><td class="r">+5 % · −85 %</td><td><span class="pill ok">machbar</span></td></tr>
-<tr><td>Off-Grid (PV + Speicher + HVO)</td><td class="r">–</td><td class="r">0 kW</td><td class="r">800 kWh / 100 kWp</td><td class="r">CHF 625'000</td><td class="r">61.7 t</td><td class="r">+11 % · −15 %</td><td><span class="pill ok">machbar</span></td></tr>
+<tr><td>Referenz Diesel</td><td class="r">63 A</td><td class="r">12 kW</td><td class="r">–</td><td class="r">CHF 562'000</td><td class="r">72.0 t</td><td class="r">–</td><td><span class="pill ok">machbar</span></td></tr>
+<tr class="hl"><td>E-Bagger + Netz (Smart Charging)</td><td class="r">125 A empf.</td><td class="r">38 kW</td><td class="r">–</td><td class="r">CHF 599'000</td><td class="r">59.0 t</td><td class="r">+6 % · −18 % CO₂</td><td><span class="pill ok">machbar</span></td></tr>
+<tr><td>E-Bagger ohne Lastmanagement</td><td class="r">630 A nötig</td><td class="r">312 kW</td><td class="r">–</td><td class="r">CHF 616'000</td><td class="r">59.0 t</td><td class="r">+9 % · −18 %</td><td><span class="pill bad">Überlast bei 400 A</span></td></tr>
+<tr><td>E-Bagger + PV + Speicher</td><td class="r">63 A empf.</td><td class="r">25 kW</td><td class="r">300 kWh / 60 kWp</td><td class="r">CHF 606'000</td><td class="r">59.4 t</td><td class="r">+8 % · −18 %</td><td><span class="pill ok">machbar</span></td></tr>
+<tr class="hl"><td>Voll-elektrisch inkl. E-LKW</td><td class="r">125 A</td><td class="r">38 kW</td><td class="r">–</td><td class="r">CHF 599'000</td><td class="r">2.0 t</td><td class="r">+5.5 %* · −97 %</td><td><span class="pill ok">machbar</span></td></tr>
+<tr><td>Off-Grid (PV + Speicher + HVO)</td><td class="r">–</td><td class="r">0 kW</td><td class="r">800 kWh / 100 kWp</td><td class="r">CHF 625'000</td><td class="r">61.7 t</td><td class="r">+11 % · −14 %</td><td><span class="pill ok">machbar</span></td></tr>
 </table>
-<p style="font-size:13px;color:var(--muted);margin:10px 0 0">Kosten inkl. Transport mit LSVA (≈ 70 %), Bagger mit Maschinist und Antransport, Energie, Anschluss und Komponenten. Diesel 2.20 CHF/l. Alle Werte im Tool reproduzierbar über «Vorlage» → «Alle Vorlagen vergleichen».</p>
+<p style="font-size:13px;color:var(--muted);margin:10px 0 0">Kosten inkl. Transport mit LSVA (≈ 70 %), Bagger mit Maschinist und Antransport, Energie, Anschluss und Komponenten. Diesel 2.20 CHF/l, Ökostrom 20 g CO₂/kWh, E-LKW 1.2 kWh/km mit Depotstrom 30 Rp/kWh. * Voll-elektrisch im Vergleich zur eigenen Diesel-Referenz mit gleicher Flotte (CHF 568k, 75.5 t). Alle Werte im Tool reproduzierbar über «Vorlage» → «Alle Vorlagen vergleichen».</p>
 </div>
 
 <h2>Einblicke</h2>
@@ -123,7 +123,7 @@ code{background:var(--s2);border:1px solid var(--line);border-radius:6px;padding
   <figure><img class="shot" src="img/tool_logistik.png" alt="Logistik"><figcaption>Logistik: LKW-Umlauf, Durchsatz und Engpass; Flotte links einzeln zusammengestellt.</figcaption></figure>
 </div>
 
-<h2>Nutzen für Losinger Marazzi</h2>
+<h2>Nutzen für Bauunternehmungen</h2>
 <div class="grid g3">
   <div class="card"><h3>Ausschreibung &amp; Offerte</h3><p>Energiekonzept als belastbare Grundlage: Anschlussgesuch an ewb, Bedarf an Ladeinfrastruktur, Speicher-Miete, Kosten- und CO₂-Ausweis für die Bauherrschaft.</p></div>
   <div class="card"><h3>Risiko &amp; Robustheit</h3><p>Kein Stillstand wegen leerer Batterien, keine ausgelöste Sicherung. Die Auslegung wird über Wetter- und Lastszenarien geprüft.</p></div>

@@ -151,7 +151,7 @@ PARAMS = [
     # ---------------- Baustelle ----------------
     P("volumen_m3", "baustelle", "Aushubvolumen (fest)", 18000, "m³", mn=1000, mx=100000, step=500, primary=True,
       help="Gesamtes Aushubvolumen im gewachsenen (festen) Zustand.",
-      source="Losinger Marazzi, Wankdorf WA7: ca. 18'000 m³"),
+      source="Projektvorgabe Bsp. Wankdorf: ca. 18'000 m³"),
     P("laenge_m", "baustelle", "Länge Baugrube", 92, "m", mn=10, mx=400, step=1, primary=True,
       help="Länge der Baugrube (für Plausibilisierung des Volumens und PV-Fläche)."),
     P("breite_m", "baustelle", "Breite Baugrube", 45, "m", mn=10, mx=300, step=1, primary=True),
@@ -174,7 +174,7 @@ PARAMS = [
 
     # ---------------- Bauablauf ----------------
     P("dauer_wochen", "ablauf", "Bauzeit Aushub", 6, "Wochen", mn=1, mx=40, step=1, primary=True,
-      source="Losinger Marazzi: ca. 6 Wochen geplant"),
+      source="Projektvorgabe: ca. 6 Wochen geplant"),
     P("tage_pro_woche", "ablauf", "Arbeitstage pro Woche", 5, "Tage", mn=4, mx=6, step=1, primary=True,
       help="Samstagsarbeit nur mit Bewilligung; LKW-Sonntagsfahrverbot."),
     P("arbeitsbeginn", "ablauf", "Arbeitsbeginn", 7.0, "Uhr", mn=5, mx=10, step=0.25, primary=True,
@@ -193,9 +193,9 @@ PARAMS = [
     # ---------------- Bagger ----------------
     P("bagger_flotte", "bagger", "Bagger-Flotte", [{"typ": "volvo_ec230e", "anzahl": 2}], "", typ="fleet_bagger", primary=True,
       help="Bagger einzeln aus dem Katalog wählen; Spezifikationen pro Zeile anpassbar.",
-      source="Losinger Marazzi: 2 × 25 t E-Bagger"),
+      source="Projektvorgabe: 2 × 25 t E-Bagger"),
     P("bagger_anzahl", "bagger", "Anzahl Bagger", 2, "Stk", mn=1, mx=6, step=1, primary=True,
-      source="Losinger Marazzi: 2 × 25 t E-Bagger"),
+      source="Projektvorgabe: 2 × 25 t E-Bagger"),
     P("bagger_antrieb", "bagger", "Antrieb", "elektrisch", "", typ="select", primary=True,
       options=[{"value": "elektrisch", "label": "Batterieelektrisch"}, {"value": "diesel", "label": "Diesel"}]),
     P("bagger_preset", "bagger", "Modell (Vorlage)", "volvo_ec230e", "", typ="select", primary=True,

@@ -45,7 +45,7 @@ function setupDeck(title) {
   pres.company = "HSLU";
   pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
   const C = pres.SchemeColor;
-  const footer = { text: "E-Baustellen-Planer · Losinger Marazzi · Wankdorf WA7", options: { x: 0.6, y: 7.0, w: 9, h: 0.3, fontSize: 10, color: C.accent6, margin: 0 } };
+  const footer = { text: "E-Baustellen-Planer · Bsp. Wankdorf", options: { x: 0.6, y: 7.0, w: 9, h: 0.3, fontSize: 10, color: C.accent6, margin: 0 } };
 
   pres.defineSlideMaster({
     title: "Titel", background: { color: C.text1 },
@@ -157,9 +157,9 @@ async function buildMgmt() {
   pres.addSection({ title: "Einstieg" });
   s = pres.addSlide({ masterName: "Titel", sectionTitle: "Einstieg" });
   s.addText("E-Baustellen-Planer", { placeholder: "title" });
-  s.addText("Planungstool für die Energieversorgung elektrifizierter Baustellen · Prototyp für Losinger Marazzi, Wankdorf WA7 · Management Summary", { placeholder: "body" });
+  s.addText("Planungstool für die Energieversorgung elektrifizierter Baustellen · Prototyp am Beispiel «Bsp. Wankdorf» · Management Summary", { placeholder: "body" });
   s.addImage({ data: await iconPng("FaBolt", HEX.accent2), x: 0.8, y: 1.2, w: 0.7, h: 0.7, objectName: "Logo Blitz", altText: "Blitz-Symbol" });
-  s.addNotes("Ziel der Präsentation: Was ist der E-Baustellen-Planer, was zeigt er für Wankdorf, und wie kann Losinger Marazzi ihn nutzen.");
+  s.addNotes("Ziel der Präsentation: Was ist der E-Baustellen-Planer, was zeigt er am Beispiel Wankdorf, und wie kann eine Bauunternehmung ihn nutzen.");
 
   s = pres.addSlide({ masterName: "Inhalt", sectionTitle: "Einstieg" });
   s.addText("Ohne Planung wird die E-Baustelle zu gross dimensioniert", { placeholder: "title" });
@@ -196,7 +196,7 @@ async function buildMgmt() {
   peakChart(s, pres, C, 0.6, 1.45, 7.6, 5.3);
   card(s, C, 8.6, 1.6, 4.1, 5.0, "Erkenntnisse");
   txt(s, [
-    { text: "Wankdorf WA7", options: { bold: true, fontSize: 18, breakLine: true } },
+    { text: "Bsp. Wankdorf", options: { bold: true, fontSize: 18, breakLine: true } },
     { text: "18'000 m³ · 6 Wochen · 2 × 25-t-E-Bagger", options: { color: C.accent6, breakLine: true } },
     { text: " ", options: { breakLine: true } },
     { text: "Ungesteuert laden beide Bagger um 17 Uhr mit je 150 kW: 312 kW Spitze.", options: { bullet: true, breakLine: true } },
@@ -210,12 +210,12 @@ async function buildMgmt() {
   const keys = ["diesel_ref", "e_netz", "e_pv_bess", "voll_e", "offgrid"];
   costChart(s, pres, C, 0.6, 1.45, 6.3, 5.3, keys);
   co2Chart(s, pres, C, 7.1, 1.45, 5.6, 3.9, keys);
-  txt(s, [{ text: "−85 % CO₂ ", options: { bold: true, color: C.accent1, fontSize: 22 } }, { text: "voll-elektrisch inkl. E-LKW, bei rund +5 % Kosten (LSVA-Befreiung). E-Bagger allein: −16 %.", options: { fontSize: 15 } }],
+  txt(s, [{ text: "−97 % CO₂ ", options: { bold: true, color: C.accent1, fontSize: 22 } }, { text: "voll-elektrisch inkl. E-LKW, bei +5.5 % Kosten (421 CHF/t CO₂). E-Bagger allein: −18 % (2'782 CHF/t).", options: { fontSize: 15 } }],
     { x: 7.2, y: 5.55, w: 5.5, h: 1.1, color: C.text1, objectName: "Kernaussage CO2" });
-  s.addNotes("Transport inkl. LSVA macht rund 70 % der Kosten und im E-Bagger-Szenario rund 97 % der Emissionen aus. E-LKW sind bis 2030 von der LSVA befreit; das senkt die Mehrkosten voll-elektrisch auf rund +5 %.");
+  s.addNotes("Transport inkl. LSVA macht rund 70 % der Kosten und im E-Bagger-Szenario rund 99 % der Emissionen aus. E-LKW sind bis 2030 von der LSVA befreit und laden Ökostrom im Depot (30 Rp/kWh, 1.2 kWh/km); das senkt die Mehrkosten voll-elektrisch auf +5.5 % und die CO₂-Vermeidungskosten auf 421 CHF/t.");
 
   s = pres.addSlide({ masterName: "Inhalt", sectionTitle: "Ergebnisse Wankdorf" });
-  s.addText("Empfehlung für Wankdorf WA7", { placeholder: "title" });
+  s.addText("Empfehlung für Bsp. Wankdorf", { placeholder: "title" });
   const rec = [
     ["FaPlug", "125-A-Bauanschluss mit Lastmanagement", "Nachtladen der E-Bagger, gesteuert. Kein 400/630-A-Anschluss, keine Trafostation. Anschlussgesuch bei ewb frühzeitig."],
     ["FaTruck", "E-Kipper in die Ausschreibung", "11 Kipper, 15 km Umlauf: 414-kWh-E-LKW schaffen den Tag ohne Zwischenladen. Grösster CO₂-Hebel."],
@@ -228,7 +228,7 @@ async function buildMgmt() {
     txt(s, rec[i][1], { x: x + 0.35, y: 2.9, w: 3.15, h: 0.9, fontSize: 19, bold: true, color: C.text1, objectName: rec[i][1] + " Titel" });
     txt(s, rec[i][2], { x: x + 0.35, y: 3.85, w: 3.15, h: 2.2, fontSize: 15, color: C.text1, objectName: rec[i][1] + " Text" });
   }
-  const kf = [["38 kW", "Netzspitze mit Lastmanagement"], ["≈ 230 kWh", "pro Bagger und Tag"], ["−85 %", "CO₂ voll-elektrisch"], ["+5 %", "Kosten voll-elektrisch"]];
+  const kf = [["38 kW", "Netzspitze mit Lastmanagement"], ["≈ 230 kWh", "pro Bagger und Tag"], ["−97 %", "CO₂ voll-elektrisch"], ["421 CHF/t", "CO₂-Vermeidungskosten voll-elektrisch"]];
   for (let i = 0; i < 4; i++) {
     txt(s, kf[i][0], { x: 0.6 + i * 3.1, y: 5.55, w: 2.9, h: 0.6, fontSize: 28, bold: true, color: C.accent1, objectName: "Kennzahl " + i });
     txt(s, kf[i][1], { x: 0.6 + i * 3.1, y: 6.15, w: 2.9, h: 0.4, fontSize: 14, color: C.accent6, objectName: "Kennzahl Text " + i });
@@ -291,7 +291,7 @@ async function buildMgmt() {
     txt(s, nx[i][1], { x, y: 3.7, w: 2.7, h: 0.5, fontSize: 20, bold: true, color: C.background1, objectName: "Schritt Titel " + nx[i][0] });
     txt(s, nx[i][2], { x, y: 4.25, w: 2.7, h: 1.2, fontSize: 15, color: C.background2, objectName: "Schritt Text " + nx[i][0] });
   }
-  txt(s, "Tool: http://127.0.0.1:8050 · Dokumentation: docs/Produkt.html, docs/Methodik.html, docs/Marktrecherche.html",
+  txt(s, "Tool online: mibolla.github.io/ebaustelle-planner · Dokumentation: Kurzanleitung, Produkt, Methodik, Marktrecherche",
     { x: 0.8, y: 6.3, w: 11.7, h: 0.4, fontSize: 12, color: C.accent6, objectName: "Links" });
 
   await pres.writeFile({ fileName: OUT + "E-Baustellen-Planer_Management.pptx" });
@@ -308,11 +308,11 @@ async function buildDetail() {
   pres.addSection({ title: "Einstieg" });
   s = pres.addSlide({ masterName: "Titel", sectionTitle: "Einstieg" });
   s.addText("E-Baustellen-Planer", { placeholder: "title" });
-  s.addText("Methodik, Ergebnisse und Anwendung · Prototyp für Losinger Marazzi, Aushub Wankdorf WA7 · Detailpräsentation", { placeholder: "body" });
+  s.addText("Methodik, Ergebnisse und Anwendung · Prototyp am Beispiel «Bsp. Wankdorf» (Aushub in Bern) · Detailpräsentation", { placeholder: "body" });
   s.addImage({ data: await iconPng("FaBolt", HEX.accent2), x: 0.8, y: 1.2, w: 0.7, h: 0.7, objectName: "Logo Blitz", altText: "Blitz-Symbol" });
 
   s = content("Einstieg", "Inhalt");
-  const ag = [["01", "Ausgangslage & Markt", "Wankdorf WA7, Marktrecherche CH/DE/AT, Forschung"], ["02", "Methodik", "Architektur, Modellkette, Logistik, Normen, Bagger, Dispatch"],
+  const ag = [["01", "Ausgangslage & Markt", "Bsp. Wankdorf, Marktrecherche CH/DE/AT, Forschung"], ["02", "Methodik", "Architektur, Modellkette, Logistik, Normen, Bagger, Dispatch"],
     ["03", "Ergebnisse Wankdorf", "Lastprofile, Anschluss, Kosten, CO₂, Off-Grid, Robustheit"], ["04", "Anwendung", "Bedienung, Szenarienvergleich, Grenzen, Roadmap"]];
   for (let i = 0; i < 4; i++) {
     const y = 1.6 + i * 1.25;
@@ -321,19 +321,19 @@ async function buildDetail() {
     txt(s, ag[i][2], { x: 1.9, y: y + 0.52, w: 9, h: 0.4, fontSize: 15, color: C.accent6, objectName: "Agenda Text " + ag[i][0] });
   }
 
-  divider("Ausgangslage & Markt", "01  Ausgangslage & Markt", "Wankdorf WA7 · Marktrecherche · Forschungslandschaft");
+  divider("Ausgangslage & Markt", "01  Ausgangslage & Markt", "Bsp. Wankdorf · Marktrecherche · Forschungslandschaft");
 
-  s = content("Ausgangslage & Markt", "Aushub Wankdorf WA7: 18'000 m³ in sechs Wochen");
+  s = content("Ausgangslage & Markt", "Aushub Bsp. Wankdorf: 18'000 m³ in sechs Wochen");
   const ws = [["18'000 m³", "Aushub fest (≈ 36'000 t)"], ["6 Wochen", "30 Arbeitstage, 07–17 Uhr"], ["2 × 25 t", "batterieelektrische Raupenbagger"], ["2'000", "LKW-Fahrten zur Deponie (Annahme 15 km)"]];
   for (let i = 0; i < 4; i++) stat(s, C, 0.6 + i * 3.1, 1.6, 2.85, ws[i][0], ws[i][1], "Wankdorf " + i, 34);
   card(s, C, 0.6, 4.1, 12.1, 2.55, "Fragestellung");
   txt(s, [
-    { text: "Fragestellung von Losinger Marazzi", options: { bold: true, fontSize: 18, breakLine: true } },
+    { text: "Fragestellung der Bauunternehmung", options: { bold: true, fontSize: 18, breakLine: true } },
     { text: "Welcher Netzanschluss (A) ist nötig, und was bringt Lastmanagement?", options: { bullet: true, breakLine: true } },
     { text: "Welche Speichergrösse ist sinnvoll, und wie sieht der Off-Grid-Extremfall aus?", options: { bullet: true, breakLine: true } },
     { text: "Wie viele LKW, welche Antriebe, welche Kosten und CO₂ im Vergleich zu Diesel?", options: { bullet: true } },
   ], { x: 0.9, y: 4.3, w: 11.5, h: 2.2, fontSize: 15, color: C.text1, paraSpaceAfter: 6, objectName: "Fragestellung Text" });
-  s.addNotes("Baugrube SBB WA7, Wankdorfallee 7, Bern. Geometrie als Annahme aus dem Baugrubenplan abgeleitet: 92 × 45 × 4.4 m.");
+  s.addNotes("Beispiel-Baugrube in Bern-Wankdorf. Geometrie als Annahme aus dem Baugrubenplan abgeleitet: 92 × 45 × 4.4 m.");
 
   s = content("Ausgangslage & Markt", "Der Markt bietet Hardware mit Controllern, kaum Planung");
   const cats = [
@@ -396,7 +396,7 @@ async function buildDetail() {
     txt(s, arch[i][2], { x: x + 0.3, y: 3.45, w: 2.35, h: 1.7, fontSize: 13, color: C.accent6, objectName: arch[i][1] + " Text" });
     if (i < 3) s.addShape("line", { x: x + 2.83, y: 3.5, w: 0.25, h: 0, line: { color: C.accent6, width: 1.5, endArrowType: "triangle" }, objectName: "Pfeil Arch " + i });
   }
-  txt(s, [{ text: "Start: ", options: { bold: true } }, { text: "./start.sh  →  http://127.0.0.1:8050 · Rechenzeit ≈ 1.5 s pro Szenario inkl. 30 Monte-Carlo-Läufe · Abhängigkeiten: Python 3, Flask, NumPy" }],
+  txt(s, [{ text: "Start: ", options: { bold: true } }, { text: "online mibolla.github.io/ebaustelle-planner (Python im Browser) oder lokal ./start.sh · ≈ 1–3 s pro Szenario inkl. 20 Monte-Carlo-Läufe · Python 3, NumPy, Flask" }],
     { x: 0.6, y: 5.7, w: 12.1, h: 0.6, fontSize: 15, color: C.text1, objectName: "Start" });
 
   s = content("Methodik", "Sieben Schritte vom Bauprogramm zum Energiekonzept");
@@ -455,7 +455,7 @@ async function buildDetail() {
   s = content("Methodik", "Flotte: Bagger und LKW einzeln aus einem Katalog");
   const bg = [["Fahrzeug", "Batterie / Diesel", "Laden / Last", "Status"], ["Volvo EC230 Electric", "450 kWh", "150 kW DC*", "Hersteller"], ["Liebherr R 920 G8-E HC / Std.", "282 / 188 kWh", "150 kW / 44 kW", "Hersteller"],
     ["Komatsu PC210LCE, SANY SY215E", "≈ 420–450 kWh", "120–150 kW", "Richtwert"], ["Diesel 23–30 t (R 924, Cat 323 …)", "14.5–19 l/h", "–", "Richtwert"],
-    ["E-Kipper eArocs 400 / FMX", "414 / 540 kWh", "17 / 16 t", "Hersteller"], ["Diesel-Kipper 26–40 t", "28–38 l/100 km", "13–25 t", "Richtwert"]];
+    ["E-Kipper eArocs 400 / FMX", "414 / 540 kWh · 1.2 kWh/km", "17 / 16 t", "Hersteller"], ["Diesel-Kipper 26–40 t", "28–38 l/100 km", "13–25 t", "Richtwert"]];
   s.addTable(bg.map((r, i) => r.map(c => ({ text: c, options: { bold: i === 0, fontSize: 13, color: i === 0 ? HEX.lt1 : HEX.dk1, fill: { color: i === 0 ? HEX.dk1 : (i % 2 ? "FFFFFF" : HEX.lt2) } } }))),
     { x: 0.6, y: 1.55, w: 7.4, colW: [2.9, 1.6, 1.6, 1.3], rowH: 0.48, border: { type: "solid", color: "E3E8EE", pt: 0.5 }, valign: "middle", objectName: "Tabelle Bagger" });
   card(s, C, 8.3, 1.55, 4.4, 5.0, "Bagger Modell");
@@ -512,19 +512,19 @@ async function buildDetail() {
     { text: "Diesel-Referenz", options: { breakLine: true } },
     { text: "CHF 599k", options: { bold: true, fontSize: 30, color: C.accent1, breakLine: true } },
     { text: "E-Bagger + Netz (+6 %)", options: { breakLine: true } },
-    { text: "CHF 597k", options: { bold: true, fontSize: 30, color: C.accent1, breakLine: true } },
-    { text: "voll-elektrisch (+5 %)" },
+    { text: "CHF 599k", options: { bold: true, fontSize: 30, color: C.accent1, breakLine: true } },
+    { text: "voll-elektrisch (+5.5 % ggü. eigener Referenz CHF 568k)" },
   ], { x: 9.55, y: 1.85, w: 3.0, h: 4.6, fontSize: 14, color: C.text1, paraSpaceAfter: 4, objectName: "Kosten Text" });
-  s.addNotes("Maschinen- und LKW-Sätze sind Annahmen je Fahrzeugtyp (E-Bagger 1'100 statt 700 CHF/Tag, E-Kipper 150 statt 125 CHF/h). Neu enthalten: Maschinist 95 CHF/h, Antransport 3'000 CHF je Bagger, LSVA 2.39 Rp/tkm (Euro 6; E-LKW bis 2030 befreit), Diesel 2.20 CHF/l. Energie und Leistungspreis machen rund 1 % aus.");
+  s.addNotes("Maschinen- und LKW-Sätze sind Annahmen je Fahrzeugtyp (E-Bagger 1'100 statt 700 CHF/Tag, E-Kipper 150 statt 125 CHF/h). Neu enthalten: Maschinist 95 CHF/h, Antransport 3'000 CHF je Bagger, LSVA 2.39 Rp/tkm (Euro 6; E-LKW bis 2030 befreit), Diesel 2.20 CHF/l, Depotstrom E-LKW 30 Rp/kWh. Energie und Leistungspreis machen rund 1 % aus.");
 
-  s = content("Ergebnisse Wankdorf", "CO₂: −85 % erst mit elektrischem Abtransport");
+  s = content("Ergebnisse Wankdorf", "CO₂: −97 % erst mit elektrischem Abtransport");
   co2Chart(s, pres, C, 0.6, 1.45, 7.2, 5.3, ["diesel_ref", "e_netz", "e_pv_bess", "offgrid", "voll_e", "voll_e_zwl"]);
   card(s, C, 8.1, 1.6, 4.6, 5.0, "Methode");
   txt(s, [
     { text: "Methode (anpassbar)", options: { bold: true, fontSize: 18, breakLine: true } },
     { text: "CO₂e = Σ Aktivität × Faktor", options: { fontFace: "Courier New", breakLine: true } },
     { text: "Diesel 2.65 TtW + 0.40 WtT = 3.05 kg/l", options: { bullet: true, breakLine: true } },
-    { text: "Strom CH-Mix 94 g/kWh (BFE 2026)", options: { bullet: true, breakLine: true } },
+    { text: "Strom Ökostrom 20 g/kWh (Alternative CH-Mix 94 g/kWh)", options: { bullet: true, breakLine: true } },
     { text: "HVO 0.55 kg/l (Annahme)", options: { bullet: true, breakLine: true } },
     { text: "Graue Emissionen PV/Speicher anteilig", options: { bullet: true, breakLine: true } },
     { text: "Systemgrenze inkl. Abtransport", options: { bullet: true } },
@@ -542,12 +542,12 @@ async function buildDetail() {
   txt(s, "Regen- und Wintertage bestimmen die Aggregatlaufzeit. PV deckt in Frühling/Sommer einen Grossteil.",
     { x: 7.3, y: 5.75, w: 5.4, h: 0.8, fontSize: 13, color: C.accent6, objectName: "Caption Offgrid" });
 
-  s = content("Ergebnisse Wankdorf", "Robustheit: Jede Auslegung wird über 30 Szenarien geprüft");
+  s = content("Ergebnisse Wankdorf", "Robustheit: Jede Auslegung wird über 20 Szenarien geprüft");
   card(s, C, 0.6, 1.6, 6.0, 4.9, "Robust Methode");
   txt(s, [
     { text: "Vorgehen", options: { bold: true, fontSize: 18, breakLine: true } },
     { text: "Steuerziel aus Bisektion über 4 Wetterrealisationen + 5 % Marge", options: { bullet: true, breakLine: true } },
-    { text: "30 Läufe mit neuer Wetterfolge und Lastvariabilität (σ = 0.15)", options: { bullet: true, breakLine: true } },
+    { text: "20 Läufe mit neuer Wetterfolge und Lastvariabilität (σ = 0.15)", options: { bullet: true, breakLine: true } },
     { text: "Kennzahlen P5 / P50 / P95: Spitze, Netzbezug, Stillstand, Treibstoff", options: { bullet: true, breakLine: true } },
     { text: "Bewertung: > 95 % robust · 80–95 % knapp · < 80 % nicht robust", options: { bullet: true, breakLine: true } },
     { text: "Ohne Lastmanagement überlastet der 400-A-Anschluss an jedem Arbeitstag: 0 %", options: { bullet: true, bold: true } },
@@ -607,7 +607,7 @@ async function buildDetail() {
     txt(s, rm[i][1], { x, y: 3.75, w: 2.7, h: 0.5, fontSize: 20, bold: true, color: C.background1, objectName: "Roadmap Titel " + i });
     txt(s, rm[i][2], { x, y: 4.3, w: 2.7, h: 1.3, fontSize: 15, color: C.background2, objectName: "Roadmap Text " + i });
   }
-  txt(s, "Dokumentation: docs/Produkt.html · docs/Methodik.html · docs/Marktrecherche.html · Tool: http://127.0.0.1:8050",
+  txt(s, "Tool online: mibolla.github.io/ebaustelle-planner · Dokumentation: Kurzanleitung · Produkt · Methodik · Marktrecherche",
     { x: 0.8, y: 6.3, w: 11.7, h: 0.4, fontSize: 12, color: C.accent6, objectName: "Links" });
 
   await pres.writeFile({ fileName: OUT + "E-Baustellen-Planer_Detail.pptx" });

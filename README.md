@@ -1,4 +1,4 @@
-# E-Baustellen-Planer – Prototyp Losinger Marazzi (Wankdorf City Neubau)
+# E-Baustellen-Planer – Prototyp (Bsp. Wankdorf)
 
 **Live:** https://mibolla.github.io/ebaustelle-planner/ · **Kurzanleitung:** [docs/Anleitung.html](docs/Anleitung.html)
 
