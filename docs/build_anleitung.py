@@ -104,11 +104,11 @@ footer{{margin-top:40px;padding:22px 0 30px;border-top:1px solid var(--line);tex
 <main class="wrap">
 <section class="hero">
   <h1>Die elektrische Baustelle planen,<br>bevor der erste Bagger kommt.</h1>
-  <p>Der E-Baustellen-Planer berechnet für eine Aushubbaustelle den Strombedarf in 15-Minuten-Schritten und empfiehlt Netzanschluss, Speicher und Ladeinfrastruktur. Er vergleicht Kosten und CO₂ jeder Variante mit Diesel – für Losinger Marazzi am Beispiel Wankdorf City Neubau.</p>
+  <p>Der E-Baustellen-Planer berechnet für eine Aushubbaustelle den Strombedarf in 15-Minuten-Schritten und empfiehlt Netzanschluss, Speicher und Ladeinfrastruktur. Er vergleicht Kosten und CO₂ jeder Variante mit Diesel – am Beispiel «Bsp. Wankdorf», einem Aushub in Bern.</p>
   <div class="pills"><span class="pill">Netzanschluss</span><span class="pill">Flotte E/Diesel</span><span class="pill">Speicher &amp; PV</span><span class="pill">Kosten inkl. LSVA</span><span class="pill">CO₂ &amp; Vermeidungskosten</span><span class="pill">Robustheit</span></div>
 </section>
 
-<h2>Was das Tool zeigt – Beispiel Wankdorf</h2>
+<h2>Was das Tool zeigt – Bsp. Wankdorf</h2>
 <p class="sub">18'000 m³ Aushub in 6 Wochen, 2 Bagger, Abtransport 15 km. Alle Zahlen direkt aus dem Tool.</p>
 <div class="evid">{evid_html}</div>
 
@@ -121,7 +121,7 @@ footer{{margin-top:40px;padding:22px 0 30px;border-top:1px solid var(--line);tex
 
 <h2>Loslegen</h2>
 <div class="start">
-  <div class="box"><b>Starten</b><p style="margin:6px 0 0;font-size:14px;color:var(--m)">Im Projektordner <code>./start.sh</code> ausführen. Der Browser öffnet <code>http://127.0.0.1:8050</code>.</p></div>
+  <div class="box"><b>Starten</b><p style="margin:6px 0 0;font-size:14px;color:var(--m)">Online ohne Installation: <a href="https://mibolla.github.io/ebaustelle-planner/">mibolla.github.io/ebaustelle-planner</a> (erster Start ca. 5–20 s). Lokal: im Projektordner <code>./start.sh</code>, dann <code>http://127.0.0.1:8050</code>.</p></div>
   <div class="box"><b>Tipps</b><p style="margin:6px 0 0;font-size:14px;color:var(--m)">Mit einer Vorlage beginnen, dann nur die Hauptparameter (grün markiert) ändern. «Speichern» legt Varianten ab, «Export» liefert den Bericht als PDF.</p></div>
 </div>
 <p class="note">Prototyp, Stand 30.11.2026. Daten synthetisch, aber repräsentativ. Annahmen und Quellen: Methodik-Dokument.</p>

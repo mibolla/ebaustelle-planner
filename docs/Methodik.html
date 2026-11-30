@@ -46,7 +46,7 @@ img.shot{width:100%;border-radius:12px;border:1px solid var(--line)}
 <header class="hero"><div class="in">
   <div class="eyebrow">E-Baustellen-Planer · Methodik</div>
   <h1>Methodik und Datenbasis</h1>
-  <p class="lead">Wie der E-Baustellen-Planer aus Bauprogramm, Maschinen und Logistik ein 15-Minuten-Lastprofil berechnet, das Energiesystem der Baustelle dimensioniert und Kosten sowie CO₂ bewertet. Mit allen Annahmen und Quellen. Konfiguriert für den Aushub Wankdorf WA7 (Losinger Marazzi, Bern).</p>
+  <p class="lead">Wie der E-Baustellen-Planer aus Bauprogramm, Maschinen und Logistik ein 15-Minuten-Lastprofil berechnet, das Energiesystem der Baustelle dimensioniert und Kosten sowie CO₂ bewertet. Mit allen Annahmen und Quellen. Konfiguriert für das Beispiel «Bsp. Wankdorf» (Aushub in Bern).</p>
 </div></header>
 <nav class="toc"><div class="in">
   <a href="#ueberblick">Überblick</a><a href="#hub">Energy Hub</a><a href="#logistik">Logistik</a><a href="#tag">Tagesprofil</a>
@@ -128,7 +128,7 @@ Automatisch      n_i so, dass Q_LKW ≥ Q_soll (Mischverhältnis bleibt)
 Manuell          n_i fest → Bauzeit = m / (Q_ist · h_prod)
 Bagger-Auslast.  u = Q_ist/ρ / Σ Q_Bagger</div>
 <div class="card" style="margin:0">
-  <h3 style="margin-top:0">Wankdorf WA7 (Standardwerte)</h3>
+  <h3 style="margin-top:0">Bsp. Wankdorf (Standardwerte)</h3>
   <div class="kv"><span>Aushub fest / Masse</span><b>18'000 m³ / 36'000 t</b></div>
   <div class="kv"><span>Ladung pro 4-Achs-Kipper</span><b>18 t ≈ 9 m³ fest</b></div>
   <div class="kv"><span>Fahrten total</span><b>2'000</b></div>
@@ -225,11 +225,12 @@ optional in der Mittagspause)
 </table>
 <table style="margin-top:12px">
 <tr><th>LKW-Typ</th><th class="r">Nutzlast / Mulde</th><th class="r">Gesamtgewicht</th><th class="r">Batterie / Verbrauch</th><th>Status</th></tr>
-<tr><td>Mercedes eArocs 400 8×4</td><td class="r">17 t / 12 m³</td><td class="r">32 t</td><td class="r">414 kWh · 1.5 kWh/km</td><td><span class="tag q">Quelle</span></td></tr>
-<tr><td>Volvo FMX Electric 8×4</td><td class="r">16 t / 12 m³</td><td class="r">32 t</td><td class="r">540 kWh · 1.6 kWh/km</td><td><span class="tag q">Quelle</span></td></tr>
-<tr><td>Designwerk, Renault E-Tech C, Scania BEV, E-Kipper 270 kWh, E-Sattelkipper 40 t</td><td class="r">16–24 t</td><td class="r">32–40 t</td><td class="r">270–600 kWh · 1.5–1.9 kWh/km</td><td><span class="tag a">Annahme</span></td></tr>
+<tr><td>Mercedes eArocs 400 8×4</td><td class="r">17 t / 12 m³</td><td class="r">32 t</td><td class="r">414 kWh · 1.2 kWh/km*</td><td><span class="tag q">Quelle</span></td></tr>
+<tr><td>Volvo FMX Electric 8×4</td><td class="r">16 t / 12 m³</td><td class="r">32 t</td><td class="r">540 kWh · 1.2 kWh/km*</td><td><span class="tag q">Quelle</span></td></tr>
+<tr><td>Designwerk, Renault E-Tech C, Scania BEV, E-Kipper 270 kWh, E-Sattelkipper 40 t</td><td class="r">16–24 t</td><td class="r">32–40 t</td><td class="r">270–600 kWh · 1.2 kWh/km*</td><td><span class="tag a">Annahme</span></td></tr>
 <tr><td>Diesel: 3-Achs 26 t, 4-Achs 32 t, Sattelkipper 40 t</td><td class="r">13–25 t</td><td class="r">26–40 t</td><td class="r">28–38 l/100 km</td><td><span class="tag a">Annahme</span></td></tr>
 </table>
+<p style="font-size:12.5px;color:var(--muted)">* Standardverbrauch aller E-LKW 1.2 kWh/km (Annahme, pro Typ anpassbar).</p>
 
 <h2 id="pv"><span class="n">06</span>PV und Wetter</h2>
 <div class="grid g2">
@@ -305,9 +306,10 @@ Eigene         einmalig | pro Woche | pro Tag | pro m³ | pro kWh</div>
 <div class="card" style="margin:0">
 <h3 style="margin-top:0">Diesel-Referenz</h3>
 <p style="font-size:14px;margin:0">Jedes Szenario wird automatisch mit einer Diesel-Referenz verglichen: gleiche Logistik, Diesel-Bagger und 4-Achs-Diesel-Kipper (Euro 6, LSVA), Maschinist und Antransport, 63-A-Anschluss nur für die Grundlast. Daraus folgen Mehrkosten und CO₂-Vermeidungskosten (CHF/t).</p>
-<div class="kv" style="margin-top:10px"><span>Wankdorf Diesel-Referenz</span><b>CHF 562'500 · 72.5 t CO₂e</b></div>
-<div class="kv"><span>E-Bagger + Netz (Smart Charging)</span><b>CHF 598'700 (+6.4 %) · 60.6 t</b></div>
-<div class="kv"><span>Voll-elektrisch inkl. E-LKW</span><b>CHF 596'700 (+5.1 %) · 11.0 t</b></div>
+<div class="kv" style="margin-top:10px"><span>Diesel-Referenz (Bsp. Wankdorf)</span><b>CHF 562'400 · 72.0 t CO₂e</b></div>
+<div class="kv"><span>E-Bagger + Netz (Smart Charging)</span><b>CHF 598'700 (+6.4 %) · 59.0 t · 2'782 CHF/t</b></div>
+<div class="kv"><span>Voll-elektrisch inkl. E-LKW</span><b>CHF 598'700 (+5.5 % ggü. eigener Diesel-Referenz CHF 567k / 75.5 t*) · 2.0 t · 421 CHF/t</b></div>
+<p style="font-size:12.5px;color:var(--muted)">* Die Diesel-Referenz rechnet immer mit derselben Flotte wie das Szenario; mit 11 grösseren E-LKW-Typen fällt sie etwas höher aus.</p>
 <div class="kv"><span>davon LSVA Diesel-Referenz (11 Kipper)</span><b>CHF 45'900</b></div>
 </div>
 </div>
@@ -318,21 +320,24 @@ Eigene         einmalig | pro Woche | pro Tag | pro m³ | pro kWh</div>
 <div class="f">CO₂e = Σ Aktivität_i · EF_i
 
 Diesel      l · (EF_TtW 2.65 + EF_WtT 0.40) = 3.05 kg/l
-Strom       kWh · 94 g/kWh  (CH-Verbrauchermix 2022–24, BFE 2026)
+Strom       kWh · 20 g/kWh  (zert. Ökostrom CH; Alternative CH-Mix 94 g/kWh, BFE 2026)
 HVO         l · 0.55 kg/l   (Annahme, rohstoffabhängig)
 PV grau     kWh genutzt · 40 g/kWh
-Speicher    kWh · 70 kg/kWh · Projektwochen / (Lebensdauer · 52)</div>
+Speicher    kWh · 70 kg/kWh · Projektwochen / (Lebensdauer · 52)
+
+CO₂-Vermeidungskosten
+            (Kosten − Kosten_Diesel) / (CO₂_Diesel − CO₂)   [CHF/t]</div>
 <p style="font-size:14px">Wie im HSLU-Praxisbericht wird Diesel <b>Well-to-Wheel</b> bilanziert (inkl. Vorkette, analog KBOB). Nur so bleibt der Vergleich mit Strom fair. Alle Faktoren und die Systemgrenze (Transport ja/nein, graue Emissionen ja/nein) sind im Tool direkt änderbar, mit Vorlagen für verschiedene Strommixe.</p>
 </div>
 <figure style="margin:0"><img class="shot" src="img/tool_co2.png" alt="CO2-Tab"><figcaption>CO₂-Tab: Bilanz nach Quelle, Methode mit den aktuell gewählten Faktoren und Schnellanpassung.</figcaption></figure>
 </div>
-<div class="note">Erkenntnis Wankdorf: Rund <b>97 % der verbleibenden Emissionen</b> im Szenario «E-Bagger + Netz» stammen aus dem Diesel-Abtransport. Der Hebel liegt bei der Transportkette. Das bestätigt auch der HSLU-Praxisbericht.</div>
+<div class="note">Erkenntnis Bsp. Wankdorf: Rund <b>99 % der verbleibenden Emissionen</b> im Szenario «E-Bagger + Netz» stammen aus dem Diesel-Abtransport. Der Hebel liegt bei der Transportkette: Nur E-Bagger kosten rund 2'800 CHF pro vermiedene Tonne CO₂, mit E-LKW sind es rund 420 CHF/t (auch dank LSVA-Befreiung). Das bestätigt auch der HSLU-Praxisbericht.</div>
 
 <h2 id="daten"><span class="n">12</span>Datenbasis</h2>
-<p class="sub">Alle Daten sind <b>synthetisch, aber repräsentativ</b>. Legende: <span class="tag q">Quelle</span> belegter Wert · <span class="tag d">Projekt</span> Vorgabe Losinger Marazzi · <span class="tag a">Annahme</span> begründete Annahme, im Tool änderbar.</p>
+<p class="sub">Alle Daten sind <b>synthetisch, aber repräsentativ</b>. Legende: <span class="tag q">Quelle</span> belegter Wert · <span class="tag d">Projekt</span> Projektvorgabe (Beispiel) · <span class="tag a">Annahme</span> begründete Annahme, im Tool änderbar.</p>
 <table>
 <tr><th>Bereich</th><th>Parameter</th><th class="r">Wert</th><th>Herkunft</th></tr>
-<tr><td>Projekt</td><td>Aushubvolumen, Bauzeit, Bagger</td><td class="r">18'000 m³, 6 Wo., 2 × 25 t</td><td><span class="tag d">Projekt</span> Losinger Marazzi</td></tr>
+<tr><td>Projekt</td><td>Aushubvolumen, Bauzeit, Bagger</td><td class="r">18'000 m³, 6 Wo., 2 × 25 t</td><td><span class="tag d">Projekt</span> Beispielprojekt</td></tr>
 <tr><td>Projekt</td><td>Baugrube L × B × T</td><td class="r">92 × 45 × 4.4 m</td><td><span class="tag a">Annahme</span> aus Grundriss abgeleitet</td></tr>
 <tr><td>Material</td><td>Rohdichte / Auflockerung</td><td class="r">2.0 t/m³ / 1.25</td><td><span class="tag a">Annahme</span> Kies/Moräne Bern</td></tr>
 <tr><td>Bagger</td><td>Energieverbrauch 17 t / 35 t</td><td class="r">28 / 52 kWh/h</td><td><span class="tag q">Quelle</span> MDPI WEVJ 17(2) 62</td></tr>
@@ -340,15 +345,16 @@ Speicher    kWh · 70 kg/kWh · Projektwochen / (Lebensdauer · 52)</div>
 <tr><td>Bagger</td><td>Diesel 24 t</td><td class="r">11–12 l/h</td><td><span class="tag q">Quelle</span> Liebherr Telematik R 924</td></tr>
 <tr><td>Bagger</td><td>Schnelllader ≥ 20 t</td><td class="r">≈ CHF 80'000</td><td><span class="tag q">Quelle</span> HSLU-Praxisbericht 2026</td></tr>
 <tr><td>LKW</td><td>eArocs 400 Batterie / Reichweite</td><td class="r">414 kWh / ≤ 200 km</td><td><span class="tag q">Quelle</span> Mercedes-Benz Trucks</td></tr>
-<tr><td>LKW</td><td>Verbrauch E / Diesel (4-Achs-Kipper)</td><td class="r">1.5 kWh/km / 32 l/100 km</td><td><span class="tag a">Annahme</span></td></tr>
+<tr><td>LKW</td><td>Verbrauch E / Diesel (4-Achs-Kipper)</td><td class="r">1.2 kWh/km / 32 l/100 km</td><td><span class="tag a">Annahme</span></td></tr>
 <tr><td>LKW</td><td>LSVA Euro 6 (Kat. III) / E-LKW</td><td class="r">2.39 Rp/tkm / 100 % Rabatt</td><td><span class="tag q">Quelle</span> BAZG; E-LKW befreit bis 2030 (LSVA-Reform 2026)</td></tr>
 <tr><td>LKW</td><td>Distanz Deponie / Geschwindigkeit</td><td class="r">15 km / 32 km/h</td><td><span class="tag a">Annahme</span></td></tr>
 <tr><td>Netz</td><td>Leistungspreis / Netznutzung</td><td class="r">18 CHF/kW/Mt / 5.45 Rp</td><td><span class="tag q">Quelle</span> ewb Business 2026</td></tr>
 <tr><td>Netz</td><td>Energiepreis, Abgaben</td><td class="r">13.0 + 3.9 Rp/kWh</td><td><span class="tag a">Annahme</span></td></tr>
 <tr><td>Netz</td><td>Anschlusskosten je Stufe</td><td class="r">2.5–40 kCHF</td><td><span class="tag a">Annahme</span> eher hoch: ewb erhebt bei befristeten Anschlüssen keinen Netzkostenbeitrag und verrechnet effektive Kosten; CKW pauschal CHF 600–1'150 (2024)</td></tr>
-<tr><td>CO₂</td><td>Strom CH-Verbrauchermix</td><td class="r">94 g/kWh</td><td><span class="tag q">Quelle</span> BFE 2026</td></tr>
+<tr><td>CO₂</td><td>Strom: zertifizierter Ökostrom CH (Standard)</td><td class="r">20 g/kWh</td><td><span class="tag a">Annahme</span> inkl. Lebenszyklus</td></tr>
+<tr><td>CO₂</td><td>Strom: CH-Verbrauchermix (Alternative)</td><td class="r">94 g/kWh</td><td><span class="tag q">Quelle</span> BFE 2026</td></tr>
 <tr><td>CO₂</td><td>Diesel Vorkette</td><td class="r">0.40 kg/l</td><td><span class="tag q">Quelle</span> BFE Energieetikette 2026</td></tr>
-<tr><td>Kosten</td><td>Diesel</td><td class="r">2.20 CHF/l</td><td><span class="tag a">Annahme</span></td></tr>
+<tr><td>Kosten</td><td>Diesel / Strom Depot (E-LKW)</td><td class="r">2.20 CHF/l / 30 Rp/kWh</td><td><span class="tag a">Annahme</span></td></tr>
 <tr><td>Kosten</td><td>Bagger E / Diesel (22–25 t)</td><td class="r">950–1'100 / 700–750 CHF/Tag</td><td><span class="tag a">Annahme</span> ohne Fahrer und Energie</td></tr>
 <tr><td>Kosten</td><td>Maschinist / Antransport</td><td class="r">95 CHF/h / 3'000 CHF je Bagger</td><td><span class="tag a">Annahme</span></td></tr>
 <tr><td>Kosten</td><td>LKW inkl. Fahrer (Diesel / E)</td><td class="r">115–140 / 145–165 CHF/h</td><td><span class="tag a">Annahme</span> je Typ</td></tr>
@@ -392,7 +398,7 @@ Speicher    kWh · 70 kg/kWh · Projektwochen / (Lebensdauer · 52)</div>
 <li>Electrosuisse – NIN 2025 (SN 411000), Kap. 7.04; SN EN 61439-4 Baustromverteiler.</li>
 <li>Smart charging of battery-electric construction machinery – Case study The Hague (EVS38, 2025). <a href="https://research.hva.nl/en/publications/smart-charging-of-battery-electric-construction-machinery-at-cons/">research.hva.nl</a></li>
 </ol>
-<p style="color:var(--muted);font-size:13px;margin-top:30px">E-Baustellen-Planer · Prototyp für Losinger Marazzi · Stand 30. November 2026. Weitere Dokumente: <a href="Produkt.html" style="color:var(--accent)">Produktbeschreibung</a> · <a href="Marktrecherche.html" style="color:var(--accent)">Marktrecherche</a></p>
+<p style="color:var(--muted);font-size:13px;margin-top:30px">E-Baustellen-Planer · Prototyp, Beispiel «Bsp. Wankdorf» · Stand 30. November 2026. Weitere Dokumente: <a href="Produkt.html" style="color:var(--accent)">Produktbeschreibung</a> · <a href="Marktrecherche.html" style="color:var(--accent)">Marktrecherche</a></p>
 </div>
 </body>
 </html>
