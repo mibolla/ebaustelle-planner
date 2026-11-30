@@ -1060,7 +1060,7 @@ async function renderScenList() {
       ${s.summary ? `<div class="muted small">${chf(s.summary.kosten)} · ${fmt(s.summary.co2, 1)} t CO₂e · Spitze ${fmt(s.summary.peak)} kW · ${s.summary.anschluss}</div>` : ""}</div>
       <button class="btn ghost small" data-load="${s.id}">Laden</button>
       <button class="del" data-del="${s.id}" title="Löschen">✕</button></div>`).join("")
-    : `<p class="muted">Noch keine gespeicherten Szenarien. Oben «Szenario speichern» oder «Alle Vorlagen vergleichen».</p>`;
+    : `<p class="muted">Noch keine gespeicherten Szenarien. Verglichen werden die aktuelle Konfiguration und alle Vorlagen; «Speichern» oben fügt eigene Varianten hinzu.</p>`;
   $$("[data-load]").forEach(b => b.onclick = () => {
     const s = list.find(x => x.id === b.dataset.load);
     S.params = Object.assign(structuredClone(S.defaults), s.params); setScenarioName(s.name); renderGroup(); buildGroupTabs(); run(); toast(`Geladen: ${s.name}`);
@@ -1068,7 +1068,10 @@ async function renderScenList() {
   $$("[data-del]").forEach(b => b.onclick = async () => {
     await apiFetch("/api/scenarios/" + b.dataset.del, { method: "DELETE" }); renderScenList();
   });
-  if (S.cmp.length) renderCompare();
+  // Standard: beim Öffnen alles vergleichen (aktuell + Vorlagen + gespeicherte), neu nur wenn sich etwas geändert hat
+  const key = JSON.stringify([S.params, list.map(x => x.id + x.saved)]);
+  if (S.cmpKey !== key) { S.cmpKey = key; await compareAll(); }
+  else if (S.cmp.length) renderCompare();
 }
 async function compareSelected() {
   const ids = $$("#scenList input:checked").map(i => i.dataset.id);
@@ -1084,18 +1087,32 @@ async function compareSelected() {
 async function runParams(params) {
   return (await apiFetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ params, robust: true }) })).json();
 }
-async function comparePresets() {
-  $("#btnCmpPresets").disabled = true;
-  $("#cmpTable").innerHTML = `<span class="chip info">Berechne ${Object.keys(S.meta.presets).length} Vorlagen…</span>`;
+// Alle Szenarien vergleichen: aktuelle Konfiguration + alle Vorlagen + alle gespeicherten Szenarien.
+// Vorlagen hängen nur von den Standardwerten ab und werden einmal gerechnet (Cache).
+async function compareAll() {
+  const btn = $("#btnCmpPresets"); if (btn) btn.disabled = true;
+  const saved = S.saved || [];
+  const n = Object.keys(S.meta.presets).length + saved.length + 1;
+  $("#cmpTable").innerHTML = `<span class="chip info">Berechne ${n} Szenarien…</span>`;
   try {
-    S.cmp = [];
+    S.presetSum = S.presetSum || {};
+    const cmp = [];
+    if (S.res) cmp.push({ name: "Aktuelle Konfiguration" + (reportName() !== "Aktuelle Konfiguration" ? ` (${reportName()})` : ""), short: "Aktuell",
+      desc: "Aktuelle Einstellungen im Editor", sum: summaryOf(S.res) });
     for (const [k, v] of Object.entries(S.meta.presets)) {
-      const res = await runParams(Object.assign(structuredClone(S.defaults), v.p));
-      S.cmp.push({ name: v.name, short: v.short || v.name, desc: v.desc, sum: summaryOf(res) });
+      if (!S.presetSum[k]) S.presetSum[k] = summaryOf(await runParams(Object.assign(structuredClone(S.defaults), v.p)));
+      cmp.push({ name: v.name, short: v.short || v.name, desc: v.desc, sum: S.presetSum[k] });
     }
+    for (const s of saved) {
+      const ok = s.summary && s.summary.kat && s.summary.co2kat && "vermeidung" in s.summary;
+      cmp.push({ name: s.name, short: s.name.length > 20 ? s.name.slice(0, 19) + "…" : s.name,
+        desc: `Gespeichertes Szenario${s.saved ? " · " + s.saved : ""}`, sum: ok ? s.summary : summaryOf(await runParams(s.params)) });
+    }
+    S.cmp = cmp;
     renderCompare();
-  } finally { $("#btnCmpPresets").disabled = false; }
+  } finally { if (btn) btn.disabled = false; }
 }
+const comparePresets = () => { S.presetSum = {}; return compareAll(); };
 function renderCompare() {
   const c = S.cmp;
   const rows = [
