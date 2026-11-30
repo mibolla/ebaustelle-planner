@@ -474,7 +474,7 @@ def topic(gid, title, subtitle, stats, visual, more_html, pdf):
 
 # ------------------------------------------------------------------ Bericht
 def build_html(res: dict, name: str = "Aktuelle Konfiguration", pdf: bool = False, project: str | None = None) -> str:
-    project = project or "Wankdorf City Neubau, Losinger Marazzi"
+    project = project or "Bsp. Wankdorf"
     p = res["params"]; k = res["kpi"]; log = res["logistik"]; eco = res["eco"]; plan = res["plan"]
     off = p["netzmodus"] == "offgrid"
     el = p["bagger_antrieb"] == "elektrisch"

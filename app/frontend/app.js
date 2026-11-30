@@ -1406,7 +1406,7 @@ function bindUi() {
   };
 }
 // ------------------------------------------------------------------ Projektname (editierbar)
-const PROJ_DEFAULT = "Wankdorf City Neubau, Losinger Marazzi";
+const PROJ_DEFAULT = "Bsp. Wankdorf";
 function projectName() {
   const el = $("#projName");
   return (el && el.textContent.trim()) || PROJ_DEFAULT;
@@ -1438,7 +1438,11 @@ function initProjectName() {
   sc.addEventListener("input", () => { $("#scenSub").textContent = sc.value.trim() || reportName(); });
   sc.addEventListener("change", () => { setScenarioName(sc.value.replace(/\s+/g, " ").trim()); if (konfigActive()) loadOverview(); toast("Szenarioname gespeichert"); });
   sc.addEventListener("keydown", e => { if (e.key === "Enter") sc.blur(); });
-  try { const v = localStorage.getItem("ebs_project"); if (v) el.textContent = v; } catch (e) { /* ignore */ }
+  try {
+    let v = localStorage.getItem("ebs_project");
+    if (v === "Wankdorf City Neubau, Losinger Marazzi") { v = PROJ_DEFAULT; localStorage.setItem("ebs_project", v); }  // alter Standardname
+    if (v) el.textContent = v;
+  } catch (e) { /* ignore */ }
   syncProject(projectName());
   el.addEventListener("keydown", e => {
     if (e.key === "Enter") { e.preventDefault(); el.blur(); }
