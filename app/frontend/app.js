@@ -1048,8 +1048,16 @@ function summaryOf(res) {
     netz_kwh: k.netz_kwh, diesel_l: e.diesel_l, aggregat_l: k.aggregat_l, still: k.stillstand_h,
     robust: res.mc ? res.mc.anteil_ok : null, ok: k.feasible,
     kat: e.kategorien, ref_kosten: e.ref.kosten, co2kat: e.co2, ref_co2: e.ref.co2, vermeidung: e.vermeidung_chf_t,
+    ref_kat: e.ref.kat, ref_co2kat: e.ref.co2kat, ref_peak: e.ref.peak_kw, ref_diesel_l: e.ref.diesel_l,
     offgrid: res.params.netzmodus === "offgrid", anschluss_a: res.params.anschluss_a, anschluss_kw: k.anschluss_kw,
     empf_a: k.empf_anschluss_a, empf_kw: k.empf_anschluss_kw, ueberlast: k.ueberlast_max };
+}
+// Diesel-Referenz eines Szenarios (gleiche Baustelle und Flotte, alles Diesel) als eigener Vergleichseintrag
+function refSummary(sum) {
+  return { kosten: sum.ref_kosten, co2: sum.ref_co2, red: 0, peak: sum.ref_peak ?? null, anschluss: "63 A (Bauanschluss)",
+    bess: 0, pv: 0, lkw: sum.lkw, lkw_e: 0, diesel_l: sum.ref_diesel_l, aggregat_l: 0, still: 0, robust: null, ok: true,
+    kat: sum.ref_kat, ref_kosten: sum.ref_kosten, co2kat: sum.ref_co2kat, ref_co2: sum.ref_co2, vermeidung: null,
+    offgrid: false, anschluss_a: 63, empf_a: 63, isRef: true };
 }
 async function renderScenList() {
   const list = await (await apiFetch("/api/scenarios")).json();
@@ -1076,7 +1084,12 @@ async function renderScenList() {
 async function compareSelected() {
   const ids = $$("#scenList input:checked").map(i => i.dataset.id);
   const sel = (S.saved || []).filter(s => ids.includes(s.id));
-  S.cmp = [{ name: "Aktuelle Konfiguration", short: "Aktuell", desc: "Aktuelle Einstellungen im Editor", sum: summaryOf(S.res) }];
+  const cur = summaryOf(S.res);
+  S.cmp = [];
+  // Referenzbild: Diesel-Variante derselben Baustelle und Flotte (Basis für +/− % und CHF/t)
+  if (cur.ref_kat) S.cmp.push({ name: "Diesel-Referenz (gleiche Baustelle und Flotte)", short: "Diesel-Ref. (Aktuell)",
+    desc: "Automatische Diesel-Variante der aktuellen Konfiguration: Diesel-Bagger und Diesel-LKW mit gleicher Logistik, inkl. LSVA", sum: refSummary(cur) });
+  S.cmp.push({ name: "Aktuelle Konfiguration", short: "Aktuell", desc: "Aktuelle Einstellungen im Editor", sum: cur });
   for (const s of sel) {
     const ok = s.summary && s.summary.kat && s.summary.co2kat && "vermeidung" in s.summary;   // ältere Speicherstände neu rechnen
     S.cmp.push({ name: s.name, short: s.name.length > 20 ? s.name.slice(0, 19) + "…" : s.name,
@@ -1218,7 +1231,12 @@ Chart.register({
   id: "barTotals",
   beforeUpdate(chart) {
     const m = BAR_META[chart.canvas.id];
-    if (m && m.totals && chart.options.scales && chart.options.scales.x) chart.options.scales.x.grace = "30%";
+    if (m && m.totals && chart.options.scales && chart.options.scales.x) {
+      chart.options.scales.x.grace = "4%";
+      const ctx = chart.ctx; ctx.save(); ctx.font = "400 13px Inter, system-ui, sans-serif";
+      const w = Math.max(0, ...m.totals.map(t => ctx.measureText(t).width)); ctx.restore();
+      chart.options.layout.padding = { top: 0, left: 0, bottom: 0, right: Math.ceil(w) + 14 };
+    }
   },
   afterDatasetsDraw(chart) {
     const m = BAR_META[chart.canvas.id];
@@ -1250,9 +1268,11 @@ function hbarOpts(title, unit, fmtTick, tooltip) {
     plugins: { legend: { position: "bottom", labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true } },
       title: { display: !!title, text: title, font: { size: 13, weight: "600" }, color: css("--text") },
       tooltip: { callbacks: tooltip } },
-    scales: { x: { stacked: true, position: "top", beginAtZero: true, ticks: { callback: fmtTick } },
+    scales: { x: { stacked: true, position: "top", beginAtZero: true, ticks: { callback: v => tickFmt(v, fmtTick) } },
       y: { stacked: true, grid: { display: false } } } });
 }
+// Kleine Achsenwerte (z.B. 0.2 t) nicht auf ganze Zahlen runden
+function tickFmt(v, f) { return Math.abs(v) < 10 && Math.abs(v - Math.round(v)) > 1e-6 ? fmt(v, 1) : (f ? f(v) : fmt(v)); }
 function sideItem(val, name, delta, goodWhenNegative = true, ref = false) {
   let d = "";
   if (delta != null) {

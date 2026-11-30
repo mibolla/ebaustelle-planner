@@ -773,7 +773,13 @@ def kosten_co2(p: dict, log: dict, plan: dict, sim: dict, k: dict) -> dict:
         positionen=pos, total=round(total), kategorien=kat, chf_m3=total / p["volumen_m3"],
         co2=co2, co2_total=co2_total, co2_kg_m3=co2_total * 1000 / p["volumen_m3"],
         ref=dict(co2=ref_co2, kosten=ref_kosten, teile=ref_teile, km=km_total, diesel_l=ref_bagger_l + ref_lkw_l,
-                 bagger_l=ref_bagger_l, lkw_l=ref_lkw_l),
+                 bagger_l=ref_bagger_l, lkw_l=ref_lkw_l, peak_kw=p["grundlast_tag_kw"],
+                 # gleiche Kategorien wie das Szenario (für den Vergleich nebeneinander)
+                 kat={"Transport": ref_teile["Transport"] + ref_teile["LSVA"], "Maschinen": ref_teile["Maschinen"],
+                      "Treibstoff": ref_teile["Treibstoff"], "Energie": ref_teile["Energie & Netz"]},
+                 co2kat={"Bagger (Diesel)": round(ref_bagger_l * fd / 1000, 3),
+                         "LKW Diesel": round(ref_lkw_l * fd / 1000, 3) if p["scope_lkw"] else 0.0,
+                         "Netzstrom Baustelle": round(ref_netz_kwh * fs / 1000, 3)}),
         co2_reduktion=1 - co2_total / ref_co2 if ref_co2 > 0 else 0,
         # CO2-Vermeidungskosten: Mehrkosten ggü. Diesel-Referenz pro vermiedener Tonne (None, wenn keine Einsparung)
         vermeidung_chf_t=((total - ref_kosten) / (ref_co2 - co2_total)) if (ref_co2 - co2_total) > 0.1 else None,
