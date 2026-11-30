@@ -1059,13 +1059,17 @@ function refSummary(sum) {
     kat: sum.ref_kat, ref_kosten: sum.ref_kosten, co2kat: sum.ref_co2kat, ref_co2: sum.ref_co2, vermeidung: null,
     offgrid: false, anschluss_a: 63, empf_a: 63, isRef: true };
 }
+function fleetText(pp) {
+  const lbl = (rows, cat) => (rows || []).map(r => `${r.anzahl ?? 1} × ${((cat || {})[r.typ] || {}).label || r.typ}`).join(", ");
+  return [lbl(pp.bagger_flotte, S.meta.bagger_katalog), lbl(pp.lkw_flotte, S.meta.lkw_katalog)].filter(Boolean).join(" · ") || "Eigene Konfiguration";
+}
 async function renderScenList() {
   const list = await (await apiFetch("/api/scenarios")).json();
   S.saved = list;
   $("#scenList").innerHTML = list.length ? list.map(s => `<div class="scen-item">
       <input type="checkbox" data-id="${s.id}" checked>
       <div class="grow"><b>${esc(s.name)}</b> <span class="muted small">· ${s.saved || ""}</span>
-      ${s.summary ? `<div class="muted small">${chf(s.summary.kosten)} · ${fmt(s.summary.co2, 1)} t CO₂e · Spitze ${fmt(s.summary.peak)} kW · ${s.summary.anschluss}</div>` : ""}</div>
+      <div class="muted small">${esc(fleetText(s.params))} · Kennzahlen im Vergleich unten (aktuelles Modell)</div></div>
       <button class="btn ghost small" data-load="${s.id}">Laden</button>
       <button class="del" data-del="${s.id}" title="Löschen">✕</button></div>`).join("")
     : `<p class="muted">Noch keine gespeicherten Szenarien. Verglichen werden die aktuelle Konfiguration und alle Vorlagen; «Speichern» oben fügt eigene Varianten hinzu.</p>`;
@@ -1090,12 +1094,30 @@ async function compareSelected() {
   if (cur.ref_kat) S.cmp.push({ name: "Diesel-Referenz (gleiche Baustelle und Flotte)", short: "Diesel-Ref. (Aktuell)",
     desc: "Automatische Diesel-Variante der aktuellen Konfiguration: Diesel-Bagger und Diesel-LKW mit gleicher Logistik, inkl. LSVA", sum: refSummary(cur) });
   S.cmp.push({ name: "Aktuelle Konfiguration", short: "Aktuell", desc: "Aktuelle Einstellungen im Editor", sum: cur });
+  const selBase = S.cmp[0];
   for (const s of sel) {
-    const ok = s.summary && s.summary.kat && s.summary.co2kat && "vermeidung" in s.summary;   // ältere Speicherstände neu rechnen
     S.cmp.push({ name: s.name, short: s.name.length > 20 ? s.name.slice(0, 19) + "…" : s.name,
-      desc: `Gespeichertes Szenario${s.saved ? " · " + s.saved : ""}`, sum: ok ? s.summary : summaryOf(await runParams(s.params)) });
+      desc: `Gespeichertes Szenario${s.saved ? " · " + s.saved : ""} · mit aktuellem Modell neu gerechnet`, sum: await savedSummary(s) });
   }
+  S.cmp = normalizeToBase(S.cmp, selBase && selBase.sum.isRef ? selBase : null);
   renderCompare();
+}
+// Gespeicherte Szenarien: nur die Eingaben gelten, Ergebnisse immer mit dem aktuellen Modell (vergleichbar)
+async function savedSummary(s) {
+  S.savedSum = S.savedSum || {};
+  const key = JSON.stringify(s.params);
+  if (!S.savedSum[key]) S.savedSum[key] = summaryOf(await runParams(Object.assign(structuredClone(S.defaults), s.params)));
+  return S.savedSum[key];
+}
+// Vergleich: alle Prozentwerte, Reduktionen und CHF/t gegen EINE angezeigte Diesel-Referenz (Basis)
+function normalizeToBase(cmp, base) {
+  if (!base) return cmp;
+  const bk = base.sum.kosten, bc = base.sum.co2;
+  return cmp.map(x => {
+    const sm = Object.assign({}, x.sum, { ref_kosten: bk, ref_co2: bc, red: bc > 0 ? 1 - x.sum.co2 / bc : 0 });
+    sm.vermeidung = (bc - x.sum.co2) > 0.1 ? (x.sum.kosten - bk) / (bc - x.sum.co2) : null;
+    return Object.assign({}, x, { sum: sm });
+  });
 }
 async function runParams(params) {
   return (await apiFetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ params, robust: true }) })).json();
@@ -1114,14 +1136,15 @@ async function compareAll() {
       desc: "Aktuelle Einstellungen im Editor", sum: summaryOf(S.res) });
     for (const [k, v] of Object.entries(S.meta.presets)) {
       if (!S.presetSum[k]) S.presetSum[k] = summaryOf(await runParams(Object.assign(structuredClone(S.defaults), v.p)));
-      cmp.push({ name: v.name, short: v.short || v.name, desc: v.desc, sum: S.presetSum[k] });
+      cmp.push({ key: k, name: v.name, short: v.short || v.name, desc: v.desc, sum: S.presetSum[k] });
     }
     for (const s of saved) {
-      const ok = s.summary && s.summary.kat && s.summary.co2kat && "vermeidung" in s.summary;
       cmp.push({ name: s.name, short: s.name.length > 20 ? s.name.slice(0, 19) + "…" : s.name,
-        desc: `Gespeichertes Szenario${s.saved ? " · " + s.saved : ""}`, sum: ok ? s.summary : summaryOf(await runParams(s.params)) });
+        desc: `Gespeichertes Szenario${s.saved ? " · " + s.saved : ""} · mit aktuellem Modell neu gerechnet`, sum: await savedSummary(s) });
     }
-    S.cmp = cmp;
+    // Basis: Vorlage «Referenz Diesel» (Diesel-Zwilling des Standards)
+    const base = cmp.find(x => x.key === "diesel_ref");
+    S.cmp = normalizeToBase(cmp, base);
     renderCompare();
   } finally { if (btn) btn.disabled = false; }
 }

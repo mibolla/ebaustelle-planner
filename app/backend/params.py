@@ -541,9 +541,9 @@ def defaults():
 
 
 # Vordefinierte Szenarien (nur Abweichungen vom Default; Standard = voll-elektrisch)
-DIESEL_LKW = [{"typ": "kipper4_diesel", "anzahl": 11}]
+DIESEL_LKW = [{"typ": "sattel_diesel", "anzahl": 8}]   # gleiche Fahrzeugklasse wie der Standard (40 t), damit alle Vorlagen vergleichbar sind
 PRESET_SCENARIOS = {
-    "diesel_ref": {"short": "Diesel-Ref.", "name": "Referenz Diesel", "desc": "2 Diesel-Bagger, Diesel-LKW, kleiner Bauanschluss",
+    "diesel_ref": {"short": "Diesel-Ref.", "name": "Referenz Diesel", "desc": "Diesel-Zwilling des Standards: 2 Diesel-Bagger (Liebherr R 924), Diesel-Sattelkipper 40 t, Bauanschluss 63 A",
                    "p": {"bagger_flotte": [{"typ": "liebherr_r924", "anzahl": 2}], "lkw_flotte": DIESEL_LKW, "anschluss_a": 63}},
     "e_netz": {"short": "E · Netz EMS", "name": "E-Bagger + Netz (Smart Charging)", "desc": "2 E-Bagger, Laden am Netz mit Lastmanagement, Diesel-LKW",
                "p": {"lkw_flotte": DIESEL_LKW, "anschluss_a": 250}},
@@ -556,8 +556,8 @@ PRESET_SCENARIOS = {
                       "anschluss_a": 125, "bess_kwh": 200, "bess_kw": 100}},
     "voll_e": {"short": "Voll-E", "name": "Voll-elektrisch inkl. E-LKW", "desc": "Standard: E-Bagger + E-Sattelkipper 40 t (Laden im Depot), Anschluss 125 A",
                "p": {}},
-    "voll_e_zwl": {"short": "Voll-E · Zwischenladen", "name": "Voll-elektrisch, E-LKW 270 kWh + Zwischenladen", "desc": "E-LKW mit kleiner Batterie laden tagsüber auf der Baustelle (2 × 150 kW), Speicher 300 kWh",
-                   "p": {"lkw_flotte": [{"typ": "ekipper_270", "anzahl": 11}], "elkw_ladeort": "baustelle", "elkw_ladepunkte": 2,
+    "voll_e_zwl": {"short": "Voll-E · Zwischenladen", "name": "Voll-elektrisch, E-Sattelkipper 270 kWh + Zwischenladen", "desc": "E-Sattelkipper mit kleiner Batterie (270 kWh) laden tagsüber auf der Baustelle (2 × 150 kW), Speicher 300 kWh",
+                   "p": {"lkw_flotte": [{"typ": "esattel", "anzahl": 8, "batterie_kwh": 270}], "elkw_ladeort": "baustelle", "elkw_ladepunkte": 2,
                          "anschluss_a": 250, "bess_kwh": 300, "bess_kw": 150}},
     "offgrid": {"short": "Off-Grid", "name": "Off-Grid (PV + Speicher + HVO-Aggregat)", "desc": "Kein Netzanschluss: 100 kWp PV, 800 kWh Speicher, 150 kVA HVO-Aggregat",
                 "p": {"lkw_flotte": DIESEL_LKW, "netzmodus": "offgrid", "pv_kwp": 100, "bess_kwh": 800, "bess_kw": 300, "genset_kva": 150,

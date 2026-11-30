@@ -12,6 +12,7 @@ Modellkette (alle Zeitreihen in 15-min-Auflösung, 96 Schritte/Tag):
 """
 from __future__ import annotations
 
+import copy
 import math
 import numpy as np
 
@@ -792,7 +793,40 @@ def kosten_co2(p: dict, log: dict, plan: dict, sim: dict, k: dict) -> dict:
 # --------------------------------------------------------------------------
 # Hauptfunktion
 # --------------------------------------------------------------------------
-def run(user_params: dict | None, robust: bool = True) -> dict:
+# ---------------------------------------------------------------- Diesel-Zwilling (Referenz)
+_BAGGER_ZWILLING = {"generic_e30": "generic_d30", "generic_e14": "cat_323"}   # sonst: Liebherr R 924 (≈ 24 t)
+_LKW_ZWILLING = {26: "kipper3_diesel", 32: "kipper4_diesel", 40: "sattel_diesel"}
+
+
+def diesel_zwilling(user_params: dict | None) -> dict:
+    """Gleiche Baustelle, gleiches Bauprogramm und gleiche Flotte – jedes E-Fahrzeug durch den Diesel-Typ
+    derselben Klasse ersetzt; Bauanschluss 63 A ohne PV, Speicher oder Aggregat."""
+    q = copy.deepcopy(user_params or {})
+    p = merge_params(q)
+    bf = []
+    for row in p.get("bagger_flotte") or []:
+        base = BAGGER_KATALOG.get(row.get("typ"), {})
+        typ = row.get("typ") if base.get("antrieb") == "diesel" else _BAGGER_ZWILLING.get(row.get("typ"), "liebherr_r924")
+        r = {"typ": typ, "anzahl": row.get("anzahl", 1)}
+        for k in ("maschinist_chf_h", "antransport_chf"):
+            if row.get(k) not in (None, ""):
+                r[k] = row[k]
+        bf.append(r)
+    lf = []
+    for row in p.get("lkw_flotte") or []:
+        base = LKW_KATALOG.get(row.get("typ"), {})
+        if base.get("antrieb") == "diesel":
+            lf.append(dict(row))
+            continue
+        gg = _num(row.get("gesamtgewicht_t"), base.get("gesamtgewicht_t", 32))
+        typ = _LKW_ZWILLING[min(_LKW_ZWILLING, key=lambda g: abs(g - gg))]
+        lf.append({"typ": typ, "anzahl": row.get("anzahl", 0)})
+    q.update(bagger_flotte=bf or None, lkw_flotte=lf or None, netzmodus="netz", anschluss_a=63,
+             pv_kwp=0, bess_kwh=0, bess_kw=0, genset_kva=0, spitzenziel_kw=0)
+    return {k: v for k, v in q.items() if v is not None}
+
+
+def run(user_params: dict | None, robust: bool = True, _zwilling: bool = False) -> dict:
     p = derive_fleet(merge_params(user_params))
     plan = tagesplan(p)
     arbeitstage = int(p["dauer_wochen"] * p["tage_pro_woche"])
@@ -834,6 +868,26 @@ def run(user_params: dict | None, robust: bool = True) -> dict:
         hinweise.append(("warn", "Spitzenlast übersteigt 630 A – Trafostation/Mittelspannung prüfen."))
 
     eco = kosten_co2(p, log, plan, sim, k)
+    # Referenz = Diesel-Zwilling, mit demselben Modell gerechnet (statt Näherungsformel)
+    if _zwilling:
+        z_eco, z_k = eco, k
+    else:
+        z = run(diesel_zwilling(user_params), robust=False, _zwilling=True)
+        z_eco, z_k = z["eco"], z["kpi"]
+    zb = float(z_k.get("bagger_diesel_l", 0))
+    zk = z_eco["kategorien"]
+    z_lsva = sum(x["chf"] for x in z_eco["positionen"] if x["name"].startswith("LSVA"))
+    teile = {"Maschinen": zk.get("Maschinen", 0), "Transport": zk.get("Transport", 0) - z_lsva, "LSVA": z_lsva,
+             "Treibstoff": zk.get("Treibstoff", 0),
+             "Energie & Netz": sum(zk.get(c, 0) for c in ("Energie", "Leistung", "Netzanschluss", "Komponenten"))}
+    eco["ref"] = dict(kosten=z_eco["total"], co2=float(z_eco["co2_total"]), teile=teile,
+                      kat=dict(z_eco["kategorien"]), co2kat=dict(z_eco["co2"]), km=z_eco["km_total"],
+                      diesel_l=float(z_eco["diesel_l"]), bagger_l=zb, lkw_l=float(z_eco["diesel_l"]) - zb,
+                      peak_kw=float(z_k["netz_peak"]), lkw=z.get("logistik", {}).get("lkw") if not _zwilling else log["lkw"])
+    rc = eco["ref"]["co2"]
+    eco["co2_reduktion"] = 1 - float(eco["co2_total"]) / rc if rc > 0 else 0
+    eco["vermeidung_chf_t"] = ((eco["total"] - eco["ref"]["kosten"]) / (rc - float(eco["co2_total"]))) if (rc - float(eco["co2_total"])) > 0.1 else None
+    eco["co2_vermieden_t"] = rc - float(eco["co2_total"])
 
     # Typischer Tag: Arbeitstag mit medianem Netzbezug (bzw. Bagger-Ladeenergie)
     wd = [x for x in sim["daily"] if x["arbeitstag"]]
